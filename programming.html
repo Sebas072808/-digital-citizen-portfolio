@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="An interactive beginner-friendly website for learning program development and Python.">
+<title>Program Development & Python Learning Lab</title>
+<style>
+:root{--bg:#0b1020;--panel:#141d33;--panel2:#1b2944;--text:#edf3ff;--muted:#a9b7d0;--accent:#72e0c1;--accent2:#8bb8ff;--line:#2b3a58;--code:#080d18}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(145deg,#0b1020,#101a30 60%,#0b1020);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+header{padding:48px 20px 38px;text-align:center;background:radial-gradient(circle at top,#263e65,transparent 65%);border-bottom:1px solid var(--line)}
+header .eyebrow{color:var(--accent);font-weight:bold;letter-spacing:2px;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;margin:12px auto;max-width:900px}header p{color:var(--muted);max-width:720px;margin:12px auto 20px}
+nav{position:sticky;top:0;z-index:10;background:#0b1020ed;border-bottom:1px solid var(--line);padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;backdrop-filter:blur(10px)}
+nav a{color:var(--text);text-decoration:none;padding:7px 11px;border-radius:8px;font-size:.88rem}nav a:hover{background:var(--panel2);color:var(--accent)}
+main{max-width:1120px;margin:auto;padding:22px 18px 70px}section{margin:28px 0;padding:25px;background:var(--panel);border:1px solid var(--line);border-radius:18px;scroll-margin-top:82px}
+h2{margin:0 0 8px;font-size:1.7rem}h3{margin:15px 0 6px;color:var(--accent2)}p{margin:8px 0;color:#d7e1f3}.muted,.small{color:var(--muted)}.small{font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin-top:15px}.card{background:var(--panel2);border:1px solid var(--line);padding:15px;border-radius:13px}.card h3{margin-top:0}
+.pill{display:inline-block;background:#203c4a;color:var(--accent);padding:4px 9px;border-radius:30px;font-size:.78rem;font-weight:bold}
+button,select{background:var(--accent);color:#07151a;border:0;border-radius:9px;padding:10px 15px;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}button.secondary{background:#304363;color:var(--text)}button:hover{filter:brightness(1.08)}button:disabled{opacity:.5;cursor:not-allowed}
+textarea{width:100%;min-height:150px;resize:vertical;background:var(--code);color:#d8f5e8;border:1px solid #344765;border-radius:10px;padding:13px;font:14px/1.55 Consolas,monospace;tab-size:4}
+.output{background:#070c15;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:50px;white-space:pre-wrap;color:#b9f4d9;font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+pre{background:var(--code);color:#d8f5e8;border:1px solid var(--line);padding:13px;border-radius:10px;overflow:auto;font:14px/1.55 Consolas,monospace}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:18px 0}.flow span{padding:10px 13px;background:#203c4a;border:1px solid #4c8c82;border-radius:9px;text-align:center}.arrow{color:var(--accent);font-size:1.3rem}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px}.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}.video{background:var(--panel2);padding:13px;border-radius:13px}.video ul{padding-left:20px;color:var(--muted)}
+.quiz-option{display:block;width:100%;text-align:left;background:#253552;color:var(--text);margin:7px 0;border:1px solid #405473}.quiz-option.correct{background:#174c3c;border-color:#58c49d}.quiz-option.wrong{background:#5a2932;border-color:#d77883}
+.chatlog{height:260px;overflow:auto;background:var(--code);border:1px solid var(--line);padding:12px;border-radius:10px;margin:12px 0}.msg{padding:9px 11px;border-radius:10px;margin:8px 0;max-width:90%;white-space:pre-wrap}.user{background:#25486a;margin-left:auto}.bot{background:#203c4a}.chatrow{display:flex;gap:8px}.chatrow input{flex:1;min-width:0;background:var(--code);border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--text)}
+.diagram{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin-top:15px}.stage{background:var(--panel2);padding:13px;border-radius:10px;border-top:3px solid var(--accent2)}.stage b{display:block;color:var(--accent)}
+footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--line)}
+@media(max-width:600px){section{padding:17px}nav{justify-content:flex-start}nav a{font-size:.8rem;padding:6px 8px}.chatrow{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">Chapter 11 • Program Development</div>
+ <h1>Program Development & Python Learning Lab</h1>
+ <p>A beginner-friendly place to understand how programs are planned, written, tested, and improved. Learn the basics, run Python code, and practice what you learn.</p>
+ <span class="pill">Learn • Code • Test • Improve</span>
+</header>
+<nav>
+ <a href="#intro">Development</a><a href="#ipo">IPO</a><a href="#editor">Code Editor</a><a href="#fundamentals">Python Basics</a><a href="#practice">Exercises</a><a href="#flowchart">Flowcharts</a><a href="#videos">Videos</a><a href="#quiz">Quiz</a><a href="#tutor">Chatbot</a><a href="#projects">AI Projects</a>
+</nav>
+<main>
+<section id="intro">
+ <h2>1. Introduction to Program Development</h2>
+ <p><b>Program development</b> is the process of planning, creating, testing, documenting, and maintaining software. A <b>computer program</b> is a set of instructions that tells a computer what to do. A <b>programming language</b> is a structured language, such as Python, used to write those instructions.</p>
+ <p>Programming is important because it helps people solve problems, automate tasks, analyze information, build websites and apps, and create new technology.</p>
+ <h3>The program development life cycle</h3>
+ <div class="diagram">
+  <div class="stage"><b>1. Identify</b>Define the problem that needs to be solved.</div>
+  <div class="stage"><b>2. Analyze</b>Understand requirements, inputs, outputs, and limits.</div>
+  <div class="stage"><b>3. Algorithm</b>Write clear, ordered steps for the solution.</div>
+  <div class="stage"><b>4. Flowchart</b>Draw the steps and decisions visually.</div>
+  <div class="stage"><b>5. Code</b>Translate the solution into a programming language.</div>
+  <div class="stage"><b>6. Test & debug</b>Try different inputs and fix errors.</div>
+  <div class="stage"><b>7. Document</b>Explain how the program works and how to use it.</div>
+  <div class="stage"><b>8. Maintain</b>Update the program and fix future issues.</div>
+ </div>
+ <p class="small">The process is a cycle: testing may reveal a problem that sends the developer back to analysis, design, or coding.</p>
+ <h3>Why each stage matters</h3>
+ <div class="grid">
+  <div class="card"><b>Problem identification</b><p>State the need clearly. Example: students need a quick way to calculate grades.</p></div>
+  <div class="card"><b>Problem analysis</b><p>Decide what score information is needed and what grade should be displayed.</p></div>
+  <div class="card"><b>Algorithm design</b><p>Write the solution in plain, ordered steps before coding.</p></div>
+  <div class="card"><b>Flowchart development</b><p>Use symbols and arrows to show the order and decisions.</p></div>
+  <div class="card"><b>Coding and implementation</b><p>Write the instructions in Python and run the program.</p></div>
+  <div class="card"><b>Testing and debugging</b><p>Test normal and unusual values; find and correct mistakes.</p></div>
+  <div class="card"><b>Documentation</b><p>Add comments and instructions so other people can understand the program.</p></div>
+  <div class="card"><b>Maintenance</b><p>Correct problems and improve the program after release.</p></div>
+ </div>
+</section>
+
+<section id="ipo">
+ <h2>2. Input, Process, and Output (IPO)</h2>
+ <p>Most programs follow a simple pattern: receive information, work with it, and show a result.</p>
+ <div class="flow"><span>INPUT<br><small>Data enters</small></span><b class="arrow">→</b><span>PROCESS<br><small>Program works</small></span><b class="arrow">→</b><span>OUTPUT<br><small>Result appears</small></span></div>
+ <div class="grid">
+  <div class="card"><h3>Input</h3><p>Information entered by a user or received by a program.</p><pre>name = input("Enter your name: ")</pre></div>
+  <div class="card"><h3>Process</h3><p>The program uses the information to prepare a greeting.</p><pre>greeting = "Hello, " + name</pre></div>
+  <div class="card"><h3>Output</h3><p>The result is displayed to the user.</p><pre>print(greeting)</pre></div>
+ </div>
+ <h3>Try the name example</h3>
+ <label for="ipoName">Enter a sample name:</label><br><input id="ipoName" value="Alex" style="padding:10px;border-radius:8px;border:1px solid #405473;background:#080d18;color:white">
+ <button onclick="runIPO()">Show output</button><div class="output" id="ipoOut">Your greeting will appear here.</div>
+ <h3>Three real-world IPO examples</h3>
+ <div class="grid">
+  <div class="card"><b>Calculator</b><p>Input: two numbers and an operation.</p><p>Process: perform addition, subtraction, multiplication, or division.</p><p>Output: the answer.</p></div>
+  <div class="card"><b>Student grade calculator</b><p>Input: a student's score.</p><p>Process: compare the score with grading ranges.</p><p>Output: a letter grade.</p></div>
+  <div class="card"><b>Shopping total</b><p>Input: item prices and quantities.</p><p>Process: multiply each price by its quantity and add the results.</p><p>Output: the total cost.</p></div>
+ </div>
+</section>
+
+<section id="editor">
+ <h2>3. Interactive Python Code Editor</h2>
+ <p>This editor runs real Python in your browser using the Pyodide Python runtime. The first run needs an internet connection to load the runtime. When your code uses <code>input()</code>, your browser will ask for the sample input.</p>
+ <label for="exampleSelect">Choose a starter example:</label>
+ <select id="exampleSelect" onchange="loadExample()">
+  <option value="greeting">1. Personalized greeting</option><option value="calculator">2. Add two numbers</option><option value="condition">3. Even or odd</option><option value="loop">4. Multiplication table</option>
+ </select>
+ <textarea id="mainCode" spellcheck="false">name = input("Enter your name: ")
+print("Hello,", name)</textarea>
+ <button id="runMain" onclick="runMainCode()">▶ Run Python</button><button class="secondary" onclick="resetMain()">Reset</button>
+ <div class="small" id="runtimeStatus">Python runtime has not loaded yet.</div>
+ <h3>Program output</h3><div class="output" id="mainOutput">Output will appear here.</div>
+ <p class="small">Tip: Python uses indentation to group code. If you see a syntax or indentation error, check spelling, colons, parentheses, and spaces.</p>
+</section>
+
+<section id="fundamentals">
+ <h2>4. Python Programming Fundamentals</h2>
+ <p>Python is a readable, general-purpose programming language. It is used in automation, websites, data analysis, scientific work, and artificial intelligence.</p>
+ <div class="grid">
+  <div class="card"><h3>Variables & data types</h3><p>A variable stores a value. Common types include integer, float, string, and Boolean.</p><pre>age = 18          # integer
+price = 4.99      # float
+name = "Jordan"   # string
+is_student = True # boolean
+print(type(price))</pre></div>
+  <div class="card"><h3>Operators</h3><p>Arithmetic operators calculate; comparison operators compare; logical operators combine conditions.</p><pre>a, b = 10, 3
+print(a + b)       # arithmetic
+print(a > b)       # comparison
+print(a > 5 and b < 5) # logical</pre></div>
+  <div class="card"><h3>Conditional statements</h3><p><code>if</code>, <code>elif</code>, and <code>else</code> let a program choose what to do.</p><pre>score = 85
+if score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+else:
+    print("Keep practicing")</pre></div>
+  <div class="card"><h3>Loops</h3><p>A <code>for</code> loop repeats over a sequence. A <code>while</code> loop repeats while a condition is true.</p><pre>for number in range(1, 4):
+    print(number)
+
+count = 1
+while count <= 3:
+    print("Go")
+    count += 1</pre></div>
+  <div class="card"><h3>Functions</h3><p>Functions package reusable instructions. Parameters receive information; <code>return</code> sends a result back.</p><pre>def add_numbers(a, b):
+    return a + b
+
+answer = add_numbers(4, 6)
+print(answer)</pre></div>
+  <div class="card"><h3>User input & output</h3><p><code>input()</code> reads text from the user. <code>print()</code> displays information.</p><pre>city = input("Where do you live? ")
+print("You entered:", city)</pre><p class="small">Convert input to a number with <code>int()</code> or <code>float()</code> when doing math.</p></div>
+  <div class="card"><h3>Lists & dictionaries</h3><p>Lists store ordered collections. Dictionaries store key-value pairs.</p><pre>colors = ["red", "blue"]
+student = {"name": "Sam", "grade": 90}
+print(colors[0])
+print(student["name"])</pre></div>
+  <div class="card"><h3>Object-oriented programming</h3><p>Classes are blueprints for objects. Objects combine data (attributes) and behavior (methods).</p><pre>class Dog:
+    def __init__(self, name):
+        self.name = name
+    def speak(self):
+        return self.name + " says woof"
+
+pet = Dog("Max")
+print(pet.speak())</pre></div>
+ </div>
+</section>
+
+<section id="practice">
+ <h2>5. Interactive Python Programming Exercises</h2>
+ <p>Each exercise has editable code, a Run button, sample input, expected output, and a reset option. These run with the same real Python runtime as the main editor.</p>
+ <div class="card exercise"><h3>Exercise 1: Personalized Greeting</h3><p><b>Problem:</b> Ask for a name and display a greeting.</p><p class="small">Sample input: Taylor • Expected output: Hello, Taylor!</p><textarea id="ex1">name = input("Name: ")
+print("Hello,", name + "!")</textarea><button onclick="runExercise(1)">Run exercise</button><button class="secondary" onclick="resetExercise(1)">Reset</button><div class="output" id="out1">Output appears here.</div></div>
+ <div class="card exercise"><h3>Exercise 2: Simple Calculator</h3><p><b>Problem:</b> Ask for two numbers and display their sum, difference, product, and quotient.</p><p class="small">Sample input: 12 and 3 • Expected: 15, 9, 36, 4</p><textarea id="ex2">a = float(input("First number: "))
+b = float(input("Second number: "))
+print("Sum:", a + b)
+print("Difference:", a - b)
+print("Product:", a * b)
+if b != 0:
+    print("Quotient:", a / b)
+else:
+    print("Cannot divide by zero")</textarea><button onclick="runExercise(2)">Run exercise</button><button class="secondary" onclick="resetExercise(2)">Reset</button><div class="output" id="out2">Output appears here.</div></div>
+ <div class="card exercise"><h3>Exercise 3: Student Grade Calculator</h3><p><b>Problem:</b> Enter a score from 0 to 100 and display a letter grade.</p><p class="small">Criteria: A = 90–100, B = 80–89, C = 70–79, D = 60–69, F = below 60.</p><p class="small">Sample input: 86 • Expected output: B</p><textarea id="ex3">score = int(input("Score (0-100): "))
+if score < 0 or score > 100:
+    print("Enter a score from 0 to 100")
+elif score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+elif score >= 70:
+    print("C")
+elif score >= 60:
+    print("D")
+else:
+    print("F")</textarea><button onclick="runExercise(3)">Run exercise</button><button class="secondary" onclick="resetExercise(3)">Reset</button><div class="output" id="out3">Output appears here.</div></div>
+ <div class="card exercise"><h3>Exercise 4: Even or Odd</h3><p><b>Problem:</b> Enter an integer and determine whether it is even or odd.</p><p class="small">Sample input: 14 • Expected output: Even</p><textarea id="ex4">number = int(input("Enter an integer: "))
+if number % 2 == 0:
+    print("Even")
+else:
+    print("Odd")</textarea><button onclick="runExercise(4)">Run exercise</button><button class="secondary" onclick="resetExercise(4)">Reset</button><div class="output" id="out4">Output appears here.</div></div>
+ <div class="card exercise"><h3>Exercise 5: Multiplication Table</h3><p><b>Problem:</b> Enter a number and print its multiplication table from 1 to 10.</p><p class="small">Sample input: 5 • Expected first line: 5 x 1 = 5</p><textarea id="ex5">number = int(input("Enter a number: "))
+for i in range(1, 11):
+    print(number, "x", i, "=", number * i)</textarea><button onclick="runExercise(5)">Run exercise</button><button class="secondary" onclick="resetExercise(5)">Reset</button><div class="output" id="out5">Output appears here.</div></div>
+</section>
+
+<section id="flowchart">
+ <h2>6. Flowchart and Algorithm Visualization</h2>
+ <p><b>Problem:</b> Determine whether a number is even or odd.</p>
+ <div class="flow"><span style="border-radius:30px">Start</span><b class="arrow">→</b><span style="transform:skew(-8deg)">Input number</span><b class="arrow">→</b><span style="border-radius:50%;padding:20px">number % 2 == 0?</span></div>
+ <div class="flow"><span>YES ↓</span><span>Display “Even”</span><span>NO ↓</span><span>Display “Odd”</span></div>
+ <div class="flow"><span style="border-radius:30px">End</span></div>
+ <h3>What the symbols mean</h3>
+ <div class="grid">
+  <div class="card"><b>Oval / rounded shape</b><p>Shows the start or end of a process.</p></div>
+  <div class="card"><b>Parallelogram</b><p>Shows input or output, such as entering a number or displaying a result.</p></div>
+  <div class="card"><b>Diamond</b><p>Shows a decision with branches such as Yes and No.</p></div>
+  <div class="card"><b>Rectangle</b><p>Shows an instruction or processing step.</p></div>
+  <div class="card"><b>Arrow</b><p>Shows the direction and order of execution.</p></div>
+ </div>
+ <h3>Matching Python code</h3><pre>number = int(input("Enter a number: "))
+if number % 2 == 0:
+    print("Even")
+else:
+    print("Odd")</pre>
+ <button onclick="nextFlowStep()">Show next execution step</button><button class="secondary" onclick="resetFlow()">Restart steps</button><div class="output" id="flowStep">Step 1: Start the program.</div>
+</section>
+
+<section id="videos">
+ <h2>7. Program Development Educational Video Center</h2>
+ <p>These embedded YouTube lessons open from their original creators. Watch each video and use the learning points as a guide for your notes.</p>
+ <div class="video-grid">
+  <div class="video"><h3>Python for Beginners – Full Course</h3><p class="small">Source: freeCodeCamp.org • Beginner course covering Python basics and practical programs.</p><iframe src="https://www.youtube-nocookie.com/embed/eWRfhZUzrAc" title="Python for Beginners by freeCodeCamp" loading="lazy" allowfullscreen></iframe><h3>What I Learned</h3><ul><li>Variables store information that a program can use.</li><li>Input allows a program to respond to a user.</li><li>Functions and conditions help organize program behavior.</li></ul></div>
+  <div class="video"><h3>Python Tutorial for Beginners – 1 Hour</h3><p class="small">Source: Programming with Mosh • A quick introduction to writing Python and using core language features.</p><iframe src="https://www.youtube-nocookie.com/embed/kqtD5dpn9C8" title="Python for Beginners by Programming with Mosh" loading="lazy" allowfullscreen></iframe><h3>What I Learned</h3><ul><li>Python code can be written and run in a code editor.</li><li>Data types and operators help represent and calculate values.</li><li>if statements and loops control the flow of a program.</li></ul></div>
+  <div class="video"><h3>Python Full Course – Basics to Advanced</h3><p class="small">Source: College Wallah • A longer overview of Python fundamentals, collections, functions, and OOP.</p><iframe src="https://www.youtube-nocookie.com/embed/XnSasPR2KJI" title="Python Full Course by College Wallah" loading="lazy" allowfullscreen></iframe><h3>What I Learned</h3><ul><li>Lists and dictionaries organize related information.</li><li>Functions make code reusable and easier to maintain.</li><li>Object-oriented programming uses classes and objects.</li></ul></div>
+ </div>
+</section>
+
+<section id="quiz">
+ <h2>8. Interactive Python Programming Quiz</h2>
+ <p>Choose one answer for each question. You will receive immediate feedback and an explanation.</p>
+ <div id="quizArea"></div><p id="quizScore" class="pill">Score: 0 / 10</p><button onclick="restartQuiz()">Restart quiz</button>
+</section>
+
+<section id="tutor">
+ <h2>9. Python Learning Chatbot</h2>
+ <p>This built-in learning assistant gives context-aware explanations for common beginner Python questions and can explain simple code errors. It runs locally and does not send your messages to a server. It is an educational rule-based tutor, not a connected generative AI service.</p>
+ <div class="chatlog" id="chatlog"><div class="msg bot">Tutor: Hi! Ask me about variables, IPO, input(), loops, functions, flowcharts, or common Python errors.</div></div>
+ <div class="chatrow"><input id="chatInput" placeholder="Ask a Python question..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">Send</button></div>
+ <p class="small">Try: “What is a variable?”, “Explain a for loop”, “What does input() do?”, “How do I fix an indentation error?”, or “What is a function?”</p>
+ <h3>Five sample questions to test the tutor</h3><ol><li>What is a variable?</li><li>What is the difference between input and output?</li><li>How does an if statement work?</li><li>What is a loop?</li><li>What does a function return?</li></ol>
+</section>
+
+<section id="projects">
+ <h2>10. Additional AI Project Deliverables</h2>
+ <p>The assignment also asks for two separate video productions. They are not automatically created by this website, so complete and upload them as separate project files.</p>
+ <div class="grid">
+  <div class="card"><h3>Lab 4: AI-generated movie</h3><p><b>Minimum length: more than 10 minutes (over 600 seconds).</b></p><ul><li>Opening title and introduction</li><li>Beginning, middle, and ending</li><li>Multiple scenes, characters, and dialogue or narration</li><li>Background music, sound effects, and transitions</li><li>Ending credits</li></ul><p class="small">Document your workflow: idea, script, storyboard, video clips, audio, editing, and final production.</p></div>
+  <div class="card"><h3>Google Flow teaching video</h3><p><b>Minimum length: 5 minutes.</b> Teach beginners how to use the Python website and understand Python fundamentals.</p><ul><li>Explain Python and its uses</li><li>Demonstrate variables, input/output, if/else, loops, functions, lists, dictionaries, and OOP</li><li>Show code, expected output, and common errors</li><li>Demonstrate website navigation and exercises</li><li>Include narration and subtitles</li></ul></div>
+ </div>
+</section>
+</main>
+<footer>Program Development & Python Learning Lab • Chapter 11 • Built for beginner practice</footer>
+<script>
+const starterCodes={
+greeting:'name = input("Enter your name: ")\nprint("Hello,", name)',
+calculator:'a = float(input("First number: "))\nb = float(input("Second number: "))\nprint("Sum:", a + b)',
+condition:'number = int(input("Enter a number: "))\nif number % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")',
+loop:'number = int(input("Enter a number: "))\nfor i in range(1, 11):\n    print(number, "x", i, "=", number * i)'
+};
+const exerciseDefaults={1:document.getElementById('ex1').value,2:document.getElementById('ex2').value,3:document.getElementById('ex3').value,4:document.getElementById('ex4').value,5:document.getElementById('ex5').value};
+let pyodide=null,pyLoading=null;
+async function getPython(){
+ if(pyodide)return pyodide;
+ if(!pyLoading){
+  document.getElementById('runtimeStatus').textContent='Loading Python runtime...';
+  pyLoading=(async()=>{if(!window.loadPyodide){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js';s.onload=resolve;s.onerror=()=>reject(new Error('Could not load Pyodide. Check your internet connection.'));document.head.appendChild(s);});}
+   pyodide=await loadPyodide();document.getElementById('runtimeStatus').textContent='Python is ready. Code runs in your browser.';return pyodide;})();
+ }
+ return pyLoading;
+}
+async function executePython(code,outId){
+ const out=document.getElementById(outId);out.textContent='Running...';
+ try{
+  const py=await getPython();let captured='';
+  py.setStdout({batched:(s)=>{captured+=s;}});
+  py.setStderr({batched:(s)=>{captured+=s;}});
+  py.setStdin({stdin:()=>{const value=prompt('Python input() is asking for a value:');return value===null?'':value;}});
+  await py.runPythonAsync(code);
+  out.textContent=captured.trimEnd()||'(Program finished with no printed output.)';
+ }catch(err){out.textContent='Error: '+err.message;}
+}
+function runMainCode(){executePython(document.getElementById('mainCode').value,'mainOutput')}
+function loadExample(){document.getElementById('mainCode').value=starterCodes[document.getElementById('exampleSelect').value];document.getElementById('mainOutput').textContent='Example loaded. Press Run Python.'}
+function resetMain(){document.getElementById('exampleSelect').value='greeting';loadExample()}
+function runExercise(n){executePython(document.getElementById('ex'+n).value,'out'+n)}
+function resetExercise(n){document.getElementById('ex'+n).value=exerciseDefaults[n];document.getElementById('out'+n).textContent='Code reset. Run the exercise when ready.'}
+function runIPO(){const n=document.getElementById('ipoName').value.trim()||'friend';document.getElementById('ipoOut').textContent='Input: '+n+'\nProcess: prepare a greeting\nOutput: Hello, '+n}
+const flowSteps=['Step 1: Start the program.','Step 2: Ask the user to enter a whole number.','Step 3: Check whether number % 2 equals 0.','Step 4: If true, display “Even.” If false, display “Odd.”','Step 5: End the program.'];let flowIndex=0;
+function nextFlowStep(){document.getElementById('flowStep').textContent=flowSteps[Math.min(flowIndex,flowSteps.length-1)];flowIndex=Math.min(flowIndex+1,flowSteps.length-1)}
+function resetFlow(){flowIndex=0;document.getElementById('flowStep').textContent='Step 1: Start the program.'}
+const questions=[
+['What is the first stage of program development?',['Coding','Problem identification','Maintenance','Testing'],1,'You first identify the problem so you know what needs to be solved.'],
+['In IPO, what does input mean?',['The final result','The program design','Information entered into a program','A programming error'],2,'Input is data a program receives, often from a user.'],
+['Which Python statement displays output?',['input()','print()','return()','display()'],1,'print() displays text or values on the screen.'],
+['Which value is a Boolean?',['"True"','12','3.5','True'],3,'True without quotation marks is a Boolean value.'],
+['What does 8 + 2 calculate?',['82','6','10','4'],2,'The plus sign is the arithmetic addition operator.'],
+['Which keyword starts a conditional statement?',['if','for','def','class'],0,'if checks whether a condition is true.'],
+['Which loop is commonly used to repeat over a sequence?',['if','for','return','input'],1,'A for loop can move through each item in a sequence.'],
+['What keyword defines a function?',['loop','function','def','make'],2,'Python uses def followed by the function name.'],
+['What does input() return by default?',['An integer','A string','A Boolean','A list'],1,'input() returns text. Convert it with int() or float() when needed.'],
+['Which flowchart shape represents a decision?',['Oval','Rectangle','Diamond','Arrow'],2,'A diamond represents a decision, often with Yes and No branches.']
+];
+let qIndex=0,score=0,answered=false;
+function renderQuestion(){
+ const area=document.getElementById('quizArea');
+ if(qIndex>=questions.length){area.innerHTML='<h3>Quiz complete!</h3><p>You scored '+score+' out of 10.</p><p>'+ (score>=8?'Great work! Keep practicing.': 'Review the lessons and try again. You can improve with practice.')+'</p>';document.getElementById('quizScore').textContent='Final score: '+score+' / 10';return;}
+ const q=questions[qIndex];answered=false;
+ area.innerHTML='<h3>Question '+(qIndex+1)+' of 10</h3><p>'+q[0]+'</p>'+q[1].map((a,i)=>'<button class="quiz-option" onclick="answerQuestion('+i+')" id="opt'+i+'">'+String.fromCharCode(65+i)+'. '+a+'</button>').join('')+'<div id="feedback" class="small" aria-live="polite"></div><button id="nextQuestion" onclick="nextQuestion()" disabled>Next question</button>';
+ document.getElementById('quizScore').textContent='Score: '+score+' / 10';
+}
+function answerQuestion(choice){if(answered)return;answered=true;const q=questions[qIndex],correct=choice===q[2];if(correct)score++;q[1].forEach((_,i)=>{const b=document.getElementById('opt'+i);if(i===q[2])b.classList.add('correct');else if(i===choice)b.classList.add('wrong');b.disabled=true;});document.getElementById('feedback').textContent=(correct?'Correct! ':'Not quite. ')+q[3];document.getElementById('nextQuestion').disabled=false;document.getElementById('quizScore').textContent='Score: '+score+' / 10';}
+function nextQuestion(){qIndex++;renderQuestion()}
+function restartQuiz(){qIndex=0;score=0;renderQuestion()}
+renderQuestion();
+function tutorReply(raw){
+ const q=raw.toLowerCase();
+ if(q.includes('variable'))return 'A variable is a named place to store a value. Example: score = 95. The name score refers to the value 95. You can use or update that value later.';
+ if(q.includes('input')||q.includes('output')||q.includes('ipo'))return 'Input is data the program receives. Process is the work the program does with that data. Output is the result it shows. Example: name = input("Name: ") receives input, then print("Hello", name) displays output.';
+ if(q.includes('indent')||q.includes('syntax')||q.includes('error')||q.includes('debug'))return 'To debug Python, read the error message and check the line it names. SyntaxError often means punctuation or spelling is wrong. IndentationError means spaces do not line up inside a block. Check colons after if/for/def, matching parentheses, and consistent four-space indentation.';
+ if(q.includes('if')||q.includes('condition'))return 'An if statement runs a block only when its condition is true. Example: if score >= 60: print("Pass") else: print("Try again"). Use elif to check another condition before else.';
+ if(q.includes('loop')||q.includes('for')||q.includes('while'))return 'A loop repeats instructions. A for loop is useful for a known sequence, such as for n in range(1, 6): print(n). A while loop repeats as long as its condition stays true. Update the condition variable so the loop can end.';
+ if(q.includes('function')||q.includes('return')||q.includes('parameter'))return 'A function is a reusable block of code. Define it with def. Parameters are the values it receives. Example: def double(number): return number * 2. Calling double(4) gives 8.';
+ if(q.includes('list')||q.includes('dictionary')||q.includes('dict'))return 'A list stores an ordered collection, such as colors = ["red", "blue"]. A dictionary stores key-value pairs, such as student = {"name": "Sam"}. Use colors[0] or student["name"] to access a value.';
+ if(q.includes('flowchart')||q.includes('algorithm'))return 'An algorithm is a clear sequence of steps for solving a problem. A flowchart draws those steps: oval for start/end, parallelogram for input/output, rectangle for processing, diamond for decisions, and arrows for direction.';
+ if(q.includes('python'))return 'Python is a readable, general-purpose programming language used for automation, web development, data analysis, and many other tasks. Start by writing small programs, running them, and changing one thing at a time.';
+ return 'Let’s break it down. Identify the data your program receives, the steps it performs, and the result it should display. Then write a small Python example and test it with a sample input. You can ask me about variables, IPO, if/else, loops, functions, lists, dictionaries, or Python errors.';
+}
+function sendChat(){const input=document.getElementById('chatInput'),text=input.value.trim();if(!text)return;const log=document.getElementById('chatlog');const u=document.createElement('div');u.className='msg user';u.textContent='You: '+text;log.appendChild(u);const b=document.createElement('div');b.className='msg bot';b.textContent='Tutor: '+tutorReply(text);log.appendChild(b);input.value='';log.scrollTop=log.scrollHeight;}
+</script>
+</body>
+</html>

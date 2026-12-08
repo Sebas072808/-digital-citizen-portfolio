@@ -3,327 +3,390 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="An interactive beginner-friendly website for learning program development and Python.">
-<title>Program Development & Python Learning Lab</title>
+<meta name="description" content="An interactive beginner-friendly learning center for HTML, CSS, JavaScript, and program development.">
+<title>CodePath | Web Development Learning Center</title>
 <style>
-:root{--bg:#0b1020;--panel:#141d33;--panel2:#1b2944;--text:#edf3ff;--muted:#a9b7d0;--accent:#72e0c1;--accent2:#8bb8ff;--line:#2b3a58;--code:#080d18}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(145deg,#0b1020,#101a30 60%,#0b1020);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
-header{padding:48px 20px 38px;text-align:center;background:radial-gradient(circle at top,#263e65,transparent 65%);border-bottom:1px solid var(--line)}
-header .eyebrow{color:var(--accent);font-weight:bold;letter-spacing:2px;text-transform:uppercase;font-size:.78rem}
-h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;margin:12px auto;max-width:900px}header p{color:var(--muted);max-width:720px;margin:12px auto 20px}
-nav{position:sticky;top:0;z-index:10;background:#0b1020ed;border-bottom:1px solid var(--line);padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;backdrop-filter:blur(10px)}
-nav a{color:var(--text);text-decoration:none;padding:7px 11px;border-radius:8px;font-size:.88rem}nav a:hover{background:var(--panel2);color:var(--accent)}
-main{max-width:1120px;margin:auto;padding:22px 18px 70px}section{margin:28px 0;padding:25px;background:var(--panel);border:1px solid var(--line);border-radius:18px;scroll-margin-top:82px}
-h2{margin:0 0 8px;font-size:1.7rem}h3{margin:15px 0 6px;color:var(--accent2)}p{margin:8px 0;color:#d7e1f3}.muted,.small{color:var(--muted)}.small{font-size:.9rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin-top:15px}.card{background:var(--panel2);border:1px solid var(--line);padding:15px;border-radius:13px}.card h3{margin-top:0}
-.pill{display:inline-block;background:#203c4a;color:var(--accent);padding:4px 9px;border-radius:30px;font-size:.78rem;font-weight:bold}
-button,select{background:var(--accent);color:#07151a;border:0;border-radius:9px;padding:10px 15px;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}button.secondary{background:#304363;color:var(--text)}button:hover{filter:brightness(1.08)}button:disabled{opacity:.5;cursor:not-allowed}
-textarea{width:100%;min-height:150px;resize:vertical;background:var(--code);color:#d8f5e8;border:1px solid #344765;border-radius:10px;padding:13px;font:14px/1.55 Consolas,monospace;tab-size:4}
-.output{background:#070c15;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:50px;white-space:pre-wrap;color:#b9f4d9;font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}
-pre{background:var(--code);color:#d8f5e8;border:1px solid var(--line);padding:13px;border-radius:10px;overflow:auto;font:14px/1.55 Consolas,monospace}
-.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:18px 0}.flow span{padding:10px 13px;background:#203c4a;border:1px solid #4c8c82;border-radius:9px;text-align:center}.arrow{color:var(--accent);font-size:1.3rem}
-.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px}.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}.video{background:var(--panel2);padding:13px;border-radius:13px}.video ul{padding-left:20px;color:var(--muted)}
-.quiz-option{display:block;width:100%;text-align:left;background:#253552;color:var(--text);margin:7px 0;border:1px solid #405473}.quiz-option.correct{background:#174c3c;border-color:#58c49d}.quiz-option.wrong{background:#5a2932;border-color:#d77883}
-.chatlog{height:260px;overflow:auto;background:var(--code);border:1px solid var(--line);padding:12px;border-radius:10px;margin:12px 0}.msg{padding:9px 11px;border-radius:10px;margin:8px 0;max-width:90%;white-space:pre-wrap}.user{background:#25486a;margin-left:auto}.bot{background:#203c4a}.chatrow{display:flex;gap:8px}.chatrow input{flex:1;min-width:0;background:var(--code);border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--text)}
-.diagram{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin-top:15px}.stage{background:var(--panel2);padding:13px;border-radius:10px;border-top:3px solid var(--accent2)}.stage b{display:block;color:var(--accent)}
-footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--line)}
-@media(max-width:600px){section{padding:17px}nav{justify-content:flex-start}nav a{font-size:.8rem;padding:6px 8px}.chatrow{flex-direction:column}}
+:root{--navy:#101c36;--blue:#315efb;--cyan:#20b8c8;--ink:#182338;--muted:#64748b;--paper:#f5f7fb;--line:#e2e8f0;--white:#fff;--green:#16845b;--red:#c24141;--shadow:0 12px 35px rgba(16,28,54,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}a{color:var(--blue)}button,input,textarea,select{font:inherit}button{cursor:pointer}.topbar{position:sticky;top:0;z-index:20;background:rgba(16,28,54,.97);color:white;box-shadow:0 5px 20px #101c3620}.navwrap{max-width:1200px;margin:auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:18px}.brand{font-weight:850;font-size:1.25rem;letter-spacing:.3px;color:white;text-decoration:none}.brand span{color:#55d6df}.navlinks{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.navlinks a{color:#e5eaf5;text-decoration:none;font-size:.9rem}.navlinks a:hover{color:#55d6df}.menu-btn{display:none;background:transparent;color:white;border:1px solid #64748b;border-radius:8px;padding:7px 11px}.hero{background:radial-gradient(circle at 85% 20%,#315efb66,transparent 30%),linear-gradient(120deg,#101c36,#182e57);color:white;padding:78px 22px 70px}.hero-inner{max-width:1160px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}.eyebrow{color:#6fe0e4;text-transform:uppercase;letter-spacing:2px;font-size:.78rem;font-weight:800}.hero h1{font-size:clamp(2.4rem,5vw,4.3rem);line-height:1.08;margin:12px 0 18px;letter-spacing:-1.8px}.hero p{font-size:1.1rem;color:#d7e1f3;max-width:650px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:11px 17px;font-weight:750;text-decoration:none;transition:.2s}.btn:hover{transform:translateY(-1px)}.primary{background:var(--blue);color:white}.light{background:white;color:var(--navy)}.outline{border:1px solid #b8c7e1;color:white;background:transparent}.hero-card{background:#ffffff12;border:1px solid #ffffff2b;border-radius:20px;padding:25px;backdrop-filter:blur(8px)}.hero-card h3{margin:0 0 12px}.hero-card .big{font-size:2.2rem;font-weight:850;color:#70e0e3}.hero-card p{font-size:.95rem;margin:5px 0}.clock{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.05rem;color:#fff;margin-top:12px}.container{max-width:1160px;margin:auto;padding:0 22px}.section{padding:62px 0}.section-head{max-width:760px;margin-bottom:28px}.section-head h2{font-size:clamp(1.8rem,3vw,2.5rem);margin:0 0 8px;color:var(--navy);letter-spacing:-.7px}.section-head p{margin:0;color:var(--muted)}.kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:1.7px;color:var(--blue);font-weight:850}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid.two{grid-template-columns:repeat(2,1fr)}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}.card h3{margin:0 0 9px;color:var(--navy)}.card p{margin:7px 0;color:var(--muted)}.icon{width:42px;height:42px;border-radius:12px;background:#edf2ff;color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:1.15rem;margin-bottom:13px}.tag{display:inline-block;padding:4px 9px;border-radius:99px;background:#eaf7f7;color:#087c86;font-size:.75rem;font-weight:800}.muted{color:var(--muted)}.note{border-left:4px solid var(--cyan);background:#eaf8fa;padding:14px 16px;border-radius:0 10px 10px 0;color:#23505a}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;text-align:center;font-weight:750}.step b{display:block;color:var(--blue);font-size:.8rem;margin-bottom:5px}.ipo-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center;margin:20px 0}.ipo-box{background:#edf2ff;border:1px solid #d9e3ff;border-radius:14px;padding:18px;text-align:center}.ipo-box strong{display:block;color:var(--navy);font-size:1.1rem}.arrow{font-size:1.5rem;color:var(--blue);font-weight:900}.demo-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-weight:750;font-size:.9rem}.field input,.field textarea,.field select{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;background:#fff;color:var(--ink)}.output{background:#101c36;color:#e6edf9;border-radius:12px;padding:16px;min-height:65px;white-space:pre-wrap;overflow:auto}.code-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.editor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.editor label{display:block;font-weight:800;font-size:.85rem;margin-bottom:6px}.editor textarea{width:100%;height:230px;resize:vertical;border:1px solid #cbd5e1;border-radius:10px;padding:12px;background:#0c1427;color:#dce8ff;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.preview{width:100%;height:480px;border:1px solid var(--line);border-radius:12px;background:white}.example-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.example-tabs button{border:1px solid #cbd5e1;background:white;border-radius:9px;padding:8px 12px;font-weight:700}.example-tabs button.active{background:var(--navy);color:white;border-color:var(--navy)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101c36;color:#dce8ff;padding:15px;border-radius:10px;font-size:.85rem;overflow:auto}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.topic-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.topic{background:white;border:1px solid var(--line);border-radius:13px;padding:17px}.topic h4{margin:0 0 8px;color:var(--navy)}.topic pre{font-size:.76rem;margin:10px 0 0;max-height:180px}.exercise{margin-bottom:18px}.exercise details{border:1px solid var(--line);border-radius:12px;background:white;padding:15px}.exercise summary{font-weight:800;cursor:pointer;color:var(--navy)}.exercise textarea{height:140px;width:100%;margin-top:12px;border:1px solid #cbd5e1;border-radius:9px;padding:10px;font:13px ui-monospace,monospace}.exercise-output{margin-top:10px;background:#101c36;color:white;padding:12px;border-radius:9px;min-height:48px}.flowchart{display:flex;flex-direction:column;align-items:center;gap:9px;margin:20px auto}.symbol{padding:10px 24px;background:#edf2ff;border:2px solid #315efb;border-radius:9px;text-align:center;font-weight:750;min-width:190px}.symbol.terminal{border-radius:30px;background:#e7f8ef;border-color:#16845b}.symbol.decision{transform:rotate(0deg);background:#fff5dd;border-color:#d99a20}.branch{display:flex;justify-content:center;gap:55px;align-items:flex-start}.branch div{text-align:center}.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.video-card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}.video-card iframe{width:100%;aspect-ratio:16/9;border:0;display:block}.video-body{padding:17px}.video-body h3{font-size:1rem;margin:0 0 7px}.video-body ul{padding-left:19px;color:var(--muted);font-size:.9rem}.quiz-q{padding:18px;background:white;border:1px solid var(--line);border-radius:13px;margin-bottom:13px}.quiz-q h3{font-size:1rem;margin:0 0 12px}.choice{display:block;width:100%;text-align:left;border:1px solid #dbe2ec;background:white;padding:10px 12px;border-radius:9px;margin:7px 0}.choice:hover{border-color:var(--blue);background:#f5f7ff}.choice.correct{background:#e8f7ef;border-color:#16845b}.choice.wrong{background:#fff0f0;border-color:#c24141}.feedback{font-size:.88rem;margin-top:8px;color:var(--muted)}.chat{display:flex;flex-direction:column;height:430px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:white}.chat-log{padding:16px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px}.bubble{max-width:85%;padding:11px 13px;border-radius:13px;white-space:pre-wrap}.bot{background:#edf2ff;align-self:flex-start}.user{background:#315efb;color:white;align-self:flex-end}.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}.chat-form input{flex:1;min-width:0;border:1px solid #cbd5e1;border-radius:9px;padding:10px}.small{font-size:.83rem}.footer{background:#101c36;color:#d8e1f1;padding:30px 22px;text-align:center}.footer a{color:#70e0e3}.status{font-size:.85rem;color:var(--muted);margin-top:8px}.grade-scale{font-size:.9rem}.pill{display:inline-block;border-radius:8px;background:#f1f5f9;padding:3px 8px;margin:2px;font-size:.8rem}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr}.grid,.video-grid,.topic-list{grid-template-columns:repeat(2,1fr)}.editor-grid{grid-template-columns:1fr}.editor textarea{height:170px}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.navwrap{min-height:62px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:62px;left:0;right:0;background:#101c36;padding:14px 22px 20px;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.hero{padding:55px 0}.grid,.grid.two,.video-grid,.topic-list,.demo-row,.code-layout{grid-template-columns:1fr}.ipo-flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}.branch{gap:12px}.symbol{min-width:150px;font-size:.9rem}.section{padding:46px 0}.container{padding:0 16px}.hero h1{font-size:2.5rem}.preview{height:360px}}
 </style>
 </head>
 <body>
-<header>
- <div class="eyebrow">Chapter 11 • Program Development</div>
- <h1>Program Development & Python Learning Lab</h1>
- <p>A beginner-friendly place to understand how programs are planned, written, tested, and improved. Learn the basics, run Python code, and practice what you learn.</p>
- <span class="pill">Learn • Code • Test • Improve</span>
-</header>
-<nav>
- <a href="#intro">Development</a><a href="#ipo">IPO</a><a href="#editor">Code Editor</a><a href="#fundamentals">Python Basics</a><a href="#practice">Exercises</a><a href="#flowchart">Flowcharts</a><a href="#videos">Videos</a><a href="#quiz">Quiz</a><a href="#tutor">Chatbot</a><a href="#projects">AI Projects</a>
-</nav>
+<header class="topbar"><div class="navwrap">
+<a class="brand" href="#home">Code<span>Path</span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰ Menu</button>
+<nav class="navlinks" id="navlinks">
+<a href="#development">Program Development</a><a href="#ipo">IPO</a><a href="#editor">Code Editor</a><a href="#fundamentals">Lessons</a><a href="#exercises">Exercises</a><a href="#videos">Videos</a><a href="#quiz">Quiz</a><a href="#chatbot">Chatbot</a>
+</nav></div></header>
 <main>
-<section id="intro">
- <h2>1. Introduction to Program Development</h2>
- <p><b>Program development</b> is the process of planning, creating, testing, documenting, and maintaining software. A <b>computer program</b> is a set of instructions that tells a computer what to do. A <b>programming language</b> is a structured language, such as Python, used to write those instructions.</p>
- <p>Programming is important because it helps people solve problems, automate tasks, analyze information, build websites and apps, and create new technology.</p>
- <h3>The program development life cycle</h3>
- <div class="diagram">
-  <div class="stage"><b>1. Identify</b>Define the problem that needs to be solved.</div>
-  <div class="stage"><b>2. Analyze</b>Understand requirements, inputs, outputs, and limits.</div>
-  <div class="stage"><b>3. Algorithm</b>Write clear, ordered steps for the solution.</div>
-  <div class="stage"><b>4. Flowchart</b>Draw the steps and decisions visually.</div>
-  <div class="stage"><b>5. Code</b>Translate the solution into a programming language.</div>
-  <div class="stage"><b>6. Test & debug</b>Try different inputs and fix errors.</div>
-  <div class="stage"><b>7. Document</b>Explain how the program works and how to use it.</div>
-  <div class="stage"><b>8. Maintain</b>Update the program and fix future issues.</div>
- </div>
- <p class="small">The process is a cycle: testing may reveal a problem that sends the developer back to analysis, design, or coding.</p>
- <h3>Why each stage matters</h3>
- <div class="grid">
-  <div class="card"><b>Problem identification</b><p>State the need clearly. Example: students need a quick way to calculate grades.</p></div>
-  <div class="card"><b>Problem analysis</b><p>Decide what score information is needed and what grade should be displayed.</p></div>
-  <div class="card"><b>Algorithm design</b><p>Write the solution in plain, ordered steps before coding.</p></div>
-  <div class="card"><b>Flowchart development</b><p>Use symbols and arrows to show the order and decisions.</p></div>
-  <div class="card"><b>Coding and implementation</b><p>Write the instructions in Python and run the program.</p></div>
-  <div class="card"><b>Testing and debugging</b><p>Test normal and unusual values; find and correct mistakes.</p></div>
-  <div class="card"><b>Documentation</b><p>Add comments and instructions so other people can understand the program.</p></div>
-  <div class="card"><b>Maintenance</b><p>Correct problems and improve the program after release.</p></div>
- </div>
-</section>
+<section class="hero" id="home"><div class="hero-inner">
+<div><div class="eyebrow">Beginner-friendly • Learn by doing</div><h1>Build your first website. Then make it interactive.</h1>
+<p>Welcome to CodePath, an interactive learning center for the foundations of web development. Explore lessons, experiment with code, practice problem-solving, and check what you know.</p>
+<div class="hero-actions"><a class="btn light" href="#editor">Open the code editor</a><a class="btn outline" href="#development">Start learning</a></div></div>
+<div class="hero-card"><div class="eyebrow">Your learning workspace</div><div class="big">HTML + CSS + JS</div><h3>Three technologies. One website.</h3><p>HTML gives a page structure. CSS gives it style. JavaScript adds behavior and interaction.</p><div class="clock" id="dateTime">Loading date and time…</div><p class="small" id="welcome">Welcome!</p></div>
+</div></section>
 
-<section id="ipo">
- <h2>2. Input, Process, and Output (IPO)</h2>
- <p>Most programs follow a simple pattern: receive information, work with it, and show a result.</p>
- <div class="flow"><span>INPUT<br><small>Data enters</small></span><b class="arrow">→</b><span>PROCESS<br><small>Program works</small></span><b class="arrow">→</b><span>OUTPUT<br><small>Result appears</small></span></div>
- <div class="grid">
-  <div class="card"><h3>Input</h3><p>Information entered by a user or received by a program.</p><pre>name = input("Enter your name: ")</pre></div>
-  <div class="card"><h3>Process</h3><p>The program uses the information to prepare a greeting.</p><pre>greeting = "Hello, " + name</pre></div>
-  <div class="card"><h3>Output</h3><p>The result is displayed to the user.</p><pre>print(greeting)</pre></div>
- </div>
- <h3>Try the name example</h3>
- <label for="ipoName">Enter a sample name:</label><br><input id="ipoName" value="Alex" style="padding:10px;border-radius:8px;border:1px solid #405473;background:#080d18;color:white">
- <button onclick="runIPO()">Show output</button><div class="output" id="ipoOut">Your greeting will appear here.</div>
- <h3>Three real-world IPO examples</h3>
- <div class="grid">
-  <div class="card"><b>Calculator</b><p>Input: two numbers and an operation.</p><p>Process: perform addition, subtraction, multiplication, or division.</p><p>Output: the answer.</p></div>
-  <div class="card"><b>Student grade calculator</b><p>Input: a student's score.</p><p>Process: compare the score with grading ranges.</p><p>Output: a letter grade.</p></div>
-  <div class="card"><b>Shopping total</b><p>Input: item prices and quantities.</p><p>Process: multiply each price by its quantity and add the results.</p><p>Output: the total cost.</p></div>
- </div>
-</section>
+<section class="section"><div class="container"><div class="section-head"><div class="kicker">Start here</div><h2>Welcome to your web development lab</h2><p>This site is designed as a self-paced introduction. Follow the sections in order, try the examples, and use the quiz to review.</p></div>
+<div class="grid"><article class="card"><div class="icon">01</div><h3>Understand the process</h3><p>Learn how developers turn a problem into a working program through planning, algorithms, coding, and testing.</p></article><article class="card"><div class="icon">02</div><h3>Experiment with code</h3><p>Change HTML, CSS, and JavaScript in the editor and run your work in a live preview.</p></article><article class="card"><div class="icon">03</div><h3>Practice and review</h3><p>Complete five small projects, watch lessons, ask the learning helper, and take the quiz.</p></article></div>
+</div></section>
 
-<section id="editor">
- <h2>3. Interactive Python Code Editor</h2>
- <p>This editor runs real Python in your browser using the Pyodide Python runtime. The first run needs an internet connection to load the runtime. When your code uses <code>input()</code>, your browser will ask for the sample input.</p>
- <label for="exampleSelect">Choose a starter example:</label>
- <select id="exampleSelect" onchange="loadExample()">
-  <option value="greeting">1. Personalized greeting</option><option value="calculator">2. Add two numbers</option><option value="condition">3. Even or odd</option><option value="loop">4. Multiplication table</option>
- </select>
- <textarea id="mainCode" spellcheck="false">name = input("Enter your name: ")
-print("Hello,", name)</textarea>
- <button id="runMain" onclick="runMainCode()">▶ Run Python</button><button class="secondary" onclick="resetMain()">Reset</button>
- <div class="small" id="runtimeStatus">Python runtime has not loaded yet.</div>
- <h3>Program output</h3><div class="output" id="mainOutput">Output will appear here.</div>
- <p class="small">Tip: Python uses indentation to group code. If you see a syntax or indentation error, check spelling, colons, parentheses, and spaces.</p>
-</section>
+<section class="section" id="development" style="background:#edf2f8"><div class="container"><div class="section-head"><div class="kicker">Component 1</div><h2>Introduction to program development</h2><p>Program development is the organized process of planning, creating, testing, documenting, and maintaining software to solve a problem.</p></div>
+<div class="grid">
+<article class="card"><h3>What is a computer program?</h3><p>A computer program is a set of instructions that tells a computer what tasks to perform.</p></article>
+<article class="card"><h3>What is a programming language?</h3><p>A programming language is a formal way to write instructions that a computer can interpret or execute. Examples include JavaScript, Python, and Java.</p></article>
+<article class="card"><h3>What is web development?</h3><p>Web development is the creation and maintenance of websites and web applications that run in a browser or communicate with web servers.</p></article>
+<article class="card"><h3>HTML</h3><p>HyperText Markup Language describes the content and structure of a webpage, such as headings, paragraphs, links, and images.</p></article>
+<article class="card"><h3>CSS</h3><p>Cascading Style Sheets control presentation: colors, fonts, spacing, layouts, and responsive behavior.</p></article>
+<article class="card"><h3>JavaScript</h3><p>JavaScript adds behavior, such as responding to clicks, validating forms, calculating values, and updating page content.</p></article>
+</div>
+<div class="grid two" style="margin-top:18px"><article class="card"><h3>Front-end vs. back-end</h3><p><b>Front-end:</b> the part people see and use in their browser, commonly built with HTML, CSS, and JavaScript.</p><p><b>Back-end:</b> server-side code and services that handle data, accounts, business rules, and communication with databases.</p></article><article class="card"><h3>Why web development matters</h3><p>Websites help people learn, communicate, shop, access services, share information, and run businesses. Web development turns ideas and needs into accessible digital tools.</p></article></div>
+<h3 style="margin-top:28px;color:var(--navy)">The program development life cycle</h3><p class="muted">A developer may revisit earlier stages as requirements change or testing reveals a problem.</p>
+<div class="steps">
+<div class="step"><b>1 • IDENTIFY</b>Problem identification</div><div class="step"><b>2 • ANALYZE</b>Problem analysis</div><div class="step"><b>3 • PLAN</b>Algorithm design</div><div class="step"><b>4 • VISUALIZE</b>Flowchart development</div><div class="step"><b>5 • BUILD</b>Coding and implementation</div><div class="step"><b>6 • CHECK</b>Testing and debugging</div><div class="step"><b>7 • SUPPORT</b>Documentation and maintenance</div><div class="step"><b>REPEAT</b>Improve when needed</div>
+</div>
+<div class="note" style="margin-top:18px"><b>Example:</b> If a school needs a grade calculator, first identify the need, determine how scores map to letter grades, design the steps, draw a flowchart, write the code, test boundary scores, and document how to use it.</div>
+</div></section>
 
-<section id="fundamentals">
- <h2>4. Python Programming Fundamentals</h2>
- <p>Python is a readable, general-purpose programming language. It is used in automation, websites, data analysis, scientific work, and artificial intelligence.</p>
- <div class="grid">
-  <div class="card"><h3>Variables & data types</h3><p>A variable stores a value. Common types include integer, float, string, and Boolean.</p><pre>age = 18          # integer
-price = 4.99      # float
-name = "Jordan"   # string
-is_student = True # boolean
-print(type(price))</pre></div>
-  <div class="card"><h3>Operators</h3><p>Arithmetic operators calculate; comparison operators compare; logical operators combine conditions.</p><pre>a, b = 10, 3
-print(a + b)       # arithmetic
-print(a > b)       # comparison
-print(a > 5 and b < 5) # logical</pre></div>
-  <div class="card"><h3>Conditional statements</h3><p><code>if</code>, <code>elif</code>, and <code>else</code> let a program choose what to do.</p><pre>score = 85
-if score >= 90:
-    print("A")
-elif score >= 80:
-    print("B")
-else:
-    print("Keep practicing")</pre></div>
-  <div class="card"><h3>Loops</h3><p>A <code>for</code> loop repeats over a sequence. A <code>while</code> loop repeats while a condition is true.</p><pre>for number in range(1, 4):
-    print(number)
+<section class="section" id="ipo"><div class="container"><div class="section-head"><div class="kicker">Component 2</div><h2>Input → Process → Output (IPO)</h2><p>Most programs can be understood by identifying what data enters, what the program does with it, and what result it produces.</p></div>
+<div class="ipo-flow"><div class="ipo-box"><strong>INPUT</strong><span class="muted">Data entered or received</span></div><div class="arrow">→</div><div class="ipo-box"><strong>PROCESS</strong><span class="muted">Operations on the data</span></div><div class="arrow">→</div><div class="ipo-box"><strong>OUTPUT</strong><span class="muted">Result shown or returned</span></div></div>
+<div class="demo-row"><article class="card"><h3>Try the name greeting</h3><p><b>Input:</b> the name. <b>Process:</b> combine the name with “Hello”. <b>Output:</b> a personalized greeting.</p><div class="field"><label for="nameInput">Enter a sample name</label><input id="nameInput" placeholder="e.g. Alex"></div><button class="btn primary" id="greetBtn">Run greeting</button><div class="output" id="greetOutput" style="margin-top:12px">Your greeting will appear here.</div><pre><code>let name = prompt("Enter your name:");
+alert("Hello, " + name);</code></pre></article>
+<article class="card"><h3>IPO in everyday programs</h3><p><b>Calculator:</b> input two numbers and an operation → perform arithmetic → show the answer.</p><p><b>Student grade calculator:</b> input a score → compare it with grading ranges → show a letter grade.</p><p><b>Shopping total:</b> input item prices and quantity → add prices and calculate tax → show the total.</p></article></div>
+<div class="grid" style="margin-top:18px">
+<article class="card"><h3>Example: Calculator</h3><div class="field"><label for="calcA">First number</label><input type="number" id="calcA" value="12"></div><div class="field"><label for="calcB">Second number</label><input type="number" id="calcB" value="3"></div><div class="toolbar"><button class="btn primary" onclick="runCalc('add')">Add</button><button class="btn primary" onclick="runCalc('sub')">Subtract</button><button class="btn primary" onclick="runCalc('mul')">Multiply</button><button class="btn primary" onclick="runCalc('div')">Divide</button></div><div class="output" id="calcOutput">Choose an operation.</div></article>
+<article class="card"><h3>Example: Student grade</h3><p class="grade-scale">A: 90–100 · B: 80–89 · C: 70–79 · D: 60–69 · F: below 60</p><div class="field"><label for="gradeScore">Score (0–100)</label><input type="number" id="gradeScore" min="0" max="100" value="86"></div><button class="btn primary" id="gradeBtn">Calculate grade</button><div class="output" id="gradeOutput" style="margin-top:12px">Your grade will appear here.</div></article>
+<article class="card"><h3>Example: Shopping total</h3><div class="field"><label for="itemPrice">Price per item ($)</label><input type="number" id="itemPrice" min="0" step=".01" value="8.50"></div><div class="field"><label for="itemQty">Quantity</label><input type="number" id="itemQty" min="1" step="1" value="3"></div><div class="field"><label for="taxRate">Tax rate (%)</label><input type="number" id="taxRate" min="0" step=".01" value="6.625"></div><button class="btn primary" id="shopBtn">Calculate total</button><div class="output" id="shopOutput" style="margin-top:12px">Your total will appear here.</div></article>
+</div></div></section>
 
-count = 1
-while count <= 3:
-    print("Go")
-    count += 1</pre></div>
-  <div class="card"><h3>Functions</h3><p>Functions package reusable instructions. Parameters receive information; <code>return</code> sends a result back.</p><pre>def add_numbers(a, b):
-    return a + b
+<section class="section" id="editor" style="background:#edf2f8"><div class="container"><div class="section-head"><div class="kicker">Component 3</div><h2>Interactive HTML, CSS & JavaScript editor</h2><p>Edit the three code panels, press Run, and see your result in the preview. Your code runs locally in this browser using a preview frame.</p></div>
+<div class="note"><b>How to use:</b> Choose an example, edit any panel, and select <b>Run code</b>. Use <b>Reset example</b> to restore the selected starter project. JavaScript runs inside the preview frame, not on the main learning page.</div>
+<div class="example-tabs"><button class="active" data-example="intro">1. Personal webpage</button><button data-example="style">2. CSS design</button><button data-example="counter">3. JavaScript interaction</button></div>
+<div class="editor-grid">
+<div class="editor"><label for="htmlCode">HTML</label><textarea id="htmlCode" spellcheck="false"></textarea></div>
+<div class="editor"><label for="cssCode">CSS</label><textarea id="cssCode" spellcheck="false"></textarea></div>
+<div class="editor"><label for="jsCode">JavaScript</label><textarea id="jsCode" spellcheck="false"></textarea></div>
+</div>
+<div class="toolbar"><button class="btn primary" id="runCode">▶ Run code</button><button class="btn" style="background:#e2e8f0;color:#182338" id="resetCode">Reset example</button><span class="status" id="editorStatus">Ready to run.</span></div>
+<h3>Live webpage preview</h3><iframe class="preview" id="preview" title="Live code preview" sandbox="allow-scripts"></iframe>
+</div></section>
 
-answer = add_numbers(4, 6)
-print(answer)</pre></div>
-  <div class="card"><h3>User input & output</h3><p><code>input()</code> reads text from the user. <code>print()</code> displays information.</p><pre>city = input("Where do you live? ")
-print("You entered:", city)</pre><p class="small">Convert input to a number with <code>int()</code> or <code>float()</code> when doing math.</p></div>
-  <div class="card"><h3>Lists & dictionaries</h3><p>Lists store ordered collections. Dictionaries store key-value pairs.</p><pre>colors = ["red", "blue"]
-student = {"name": "Sam", "grade": 90}
-print(colors[0])
-print(student["name"])</pre></div>
-  <div class="card"><h3>Object-oriented programming</h3><p>Classes are blueprints for objects. Objects combine data (attributes) and behavior (methods).</p><pre>class Dog:
-    def __init__(self, name):
-        self.name = name
-    def speak(self):
-        return self.name + " says woof"
-
-pet = Dog("Max")
-print(pet.speak())</pre></div>
- </div>
-</section>
-
-<section id="practice">
- <h2>5. Interactive Python Programming Exercises</h2>
- <p>Each exercise has editable code, a Run button, sample input, expected output, and a reset option. These run with the same real Python runtime as the main editor.</p>
- <div class="card exercise"><h3>Exercise 1: Personalized Greeting</h3><p><b>Problem:</b> Ask for a name and display a greeting.</p><p class="small">Sample input: Taylor • Expected output: Hello, Taylor!</p><textarea id="ex1">name = input("Name: ")
-print("Hello,", name + "!")</textarea><button onclick="runExercise(1)">Run exercise</button><button class="secondary" onclick="resetExercise(1)">Reset</button><div class="output" id="out1">Output appears here.</div></div>
- <div class="card exercise"><h3>Exercise 2: Simple Calculator</h3><p><b>Problem:</b> Ask for two numbers and display their sum, difference, product, and quotient.</p><p class="small">Sample input: 12 and 3 • Expected: 15, 9, 36, 4</p><textarea id="ex2">a = float(input("First number: "))
-b = float(input("Second number: "))
-print("Sum:", a + b)
-print("Difference:", a - b)
-print("Product:", a * b)
-if b != 0:
-    print("Quotient:", a / b)
-else:
-    print("Cannot divide by zero")</textarea><button onclick="runExercise(2)">Run exercise</button><button class="secondary" onclick="resetExercise(2)">Reset</button><div class="output" id="out2">Output appears here.</div></div>
- <div class="card exercise"><h3>Exercise 3: Student Grade Calculator</h3><p><b>Problem:</b> Enter a score from 0 to 100 and display a letter grade.</p><p class="small">Criteria: A = 90–100, B = 80–89, C = 70–79, D = 60–69, F = below 60.</p><p class="small">Sample input: 86 • Expected output: B</p><textarea id="ex3">score = int(input("Score (0-100): "))
-if score < 0 or score > 100:
-    print("Enter a score from 0 to 100")
-elif score >= 90:
-    print("A")
-elif score >= 80:
-    print("B")
-elif score >= 70:
-    print("C")
-elif score >= 60:
-    print("D")
-else:
-    print("F")</textarea><button onclick="runExercise(3)">Run exercise</button><button class="secondary" onclick="resetExercise(3)">Reset</button><div class="output" id="out3">Output appears here.</div></div>
- <div class="card exercise"><h3>Exercise 4: Even or Odd</h3><p><b>Problem:</b> Enter an integer and determine whether it is even or odd.</p><p class="small">Sample input: 14 • Expected output: Even</p><textarea id="ex4">number = int(input("Enter an integer: "))
-if number % 2 == 0:
-    print("Even")
-else:
-    print("Odd")</textarea><button onclick="runExercise(4)">Run exercise</button><button class="secondary" onclick="resetExercise(4)">Reset</button><div class="output" id="out4">Output appears here.</div></div>
- <div class="card exercise"><h3>Exercise 5: Multiplication Table</h3><p><b>Problem:</b> Enter a number and print its multiplication table from 1 to 10.</p><p class="small">Sample input: 5 • Expected first line: 5 x 1 = 5</p><textarea id="ex5">number = int(input("Enter a number: "))
-for i in range(1, 11):
-    print(number, "x", i, "=", number * i)</textarea><button onclick="runExercise(5)">Run exercise</button><button class="secondary" onclick="resetExercise(5)">Reset</button><div class="output" id="out5">Output appears here.</div></div>
-</section>
-
-<section id="flowchart">
- <h2>6. Flowchart and Algorithm Visualization</h2>
- <p><b>Problem:</b> Determine whether a number is even or odd.</p>
- <div class="flow"><span style="border-radius:30px">Start</span><b class="arrow">→</b><span style="transform:skew(-8deg)">Input number</span><b class="arrow">→</b><span style="border-radius:50%;padding:20px">number % 2 == 0?</span></div>
- <div class="flow"><span>YES ↓</span><span>Display “Even”</span><span>NO ↓</span><span>Display “Odd”</span></div>
- <div class="flow"><span style="border-radius:30px">End</span></div>
- <h3>What the symbols mean</h3>
- <div class="grid">
-  <div class="card"><b>Oval / rounded shape</b><p>Shows the start or end of a process.</p></div>
-  <div class="card"><b>Parallelogram</b><p>Shows input or output, such as entering a number or displaying a result.</p></div>
-  <div class="card"><b>Diamond</b><p>Shows a decision with branches such as Yes and No.</p></div>
-  <div class="card"><b>Rectangle</b><p>Shows an instruction or processing step.</p></div>
-  <div class="card"><b>Arrow</b><p>Shows the direction and order of execution.</p></div>
- </div>
- <h3>Matching Python code</h3><pre>number = int(input("Enter a number: "))
-if number % 2 == 0:
-    print("Even")
-else:
-    print("Odd")</pre>
- <button onclick="nextFlowStep()">Show next execution step</button><button class="secondary" onclick="resetFlow()">Restart steps</button><div class="output" id="flowStep">Step 1: Start the program.</div>
-</section>
-
-<section id="videos">
- <h2>7. Program Development Educational Video Center</h2>
- <p>These embedded YouTube lessons open from their original creators. Watch each video and use the learning points as a guide for your notes.</p>
- <div class="video-grid">
-  <div class="video"><h3>Python for Beginners – Full Course</h3><p class="small">Source: freeCodeCamp.org • Beginner course covering Python basics and practical programs.</p><iframe src="https://www.youtube-nocookie.com/embed/eWRfhZUzrAc" title="Python for Beginners by freeCodeCamp" loading="lazy" allowfullscreen></iframe><h3>What I Learned</h3><ul><li>Variables store information that a program can use.</li><li>Input allows a program to respond to a user.</li><li>Functions and conditions help organize program behavior.</li></ul></div>
-  <div class="video"><h3>Python Tutorial for Beginners – 1 Hour</h3><p class="small">Source: Programming with Mosh • A quick introduction to writing Python and using core language features.</p><iframe src="https://www.youtube-nocookie.com/embed/kqtD5dpn9C8" title="Python for Beginners by Programming with Mosh" loading="lazy" allowfullscreen></iframe><h3>What I Learned</h3><ul><li>Python code can be written and run in a code editor.</li><li>Data types and operators help represent and calculate values.</li><li>if statements and loops control the flow of a program.</li></ul></div>
-  <div class="video"><h3>Python Full Course – Basics to Advanced</h3><p class="small">Source: College Wallah • A longer overview of Python fundamentals, collections, functions, and OOP.</p><iframe src="https://www.youtube-nocookie.com/embed/XnSasPR2KJI" title="Python Full Course by College Wallah" loading="lazy" allowfullscreen></iframe><h3>What I Learned</h3><ul><li>Lists and dictionaries organize related information.</li><li>Functions make code reusable and easier to maintain.</li><li>Object-oriented programming uses classes and objects.</li></ul></div>
- </div>
-</section>
-
-<section id="quiz">
- <h2>8. Interactive Python Programming Quiz</h2>
- <p>Choose one answer for each question. You will receive immediate feedback and an explanation.</p>
- <div id="quizArea"></div><p id="quizScore" class="pill">Score: 0 / 10</p><button onclick="restartQuiz()">Restart quiz</button>
-</section>
-
-<section id="tutor">
- <h2>9. Python Learning Chatbot</h2>
- <p>This built-in learning assistant gives context-aware explanations for common beginner Python questions and can explain simple code errors. It runs locally and does not send your messages to a server. It is an educational rule-based tutor, not a connected generative AI service.</p>
- <div class="chatlog" id="chatlog"><div class="msg bot">Tutor: Hi! Ask me about variables, IPO, input(), loops, functions, flowcharts, or common Python errors.</div></div>
- <div class="chatrow"><input id="chatInput" placeholder="Ask a Python question..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">Send</button></div>
- <p class="small">Try: “What is a variable?”, “Explain a for loop”, “What does input() do?”, “How do I fix an indentation error?”, or “What is a function?”</p>
- <h3>Five sample questions to test the tutor</h3><ol><li>What is a variable?</li><li>What is the difference between input and output?</li><li>How does an if statement work?</li><li>What is a loop?</li><li>What does a function return?</li></ol>
-</section>
-
-<section id="projects">
- <h2>10. Additional AI Project Deliverables</h2>
- <p>The assignment also asks for two separate video productions. They are not automatically created by this website, so complete and upload them as separate project files.</p>
- <div class="grid">
-  <div class="card"><h3>Lab 4: AI-generated movie</h3><p><b>Minimum length: more than 10 minutes (over 600 seconds).</b></p><ul><li>Opening title and introduction</li><li>Beginning, middle, and ending</li><li>Multiple scenes, characters, and dialogue or narration</li><li>Background music, sound effects, and transitions</li><li>Ending credits</li></ul><p class="small">Document your workflow: idea, script, storyboard, video clips, audio, editing, and final production.</p></div>
-  <div class="card"><h3>Google Flow teaching video</h3><p><b>Minimum length: 5 minutes.</b> Teach beginners how to use the Python website and understand Python fundamentals.</p><ul><li>Explain Python and its uses</li><li>Demonstrate variables, input/output, if/else, loops, functions, lists, dictionaries, and OOP</li><li>Show code, expected output, and common errors</li><li>Demonstrate website navigation and exercises</li><li>Include narration and subtitles</li></ul></div>
- </div>
-</section>
-</main>
-<footer>Program Development & Python Learning Lab • Chapter 11 • Built for beginner practice</footer>
-<script>
-const starterCodes={
-greeting:'name = input("Enter your name: ")\nprint("Hello,", name)',
-calculator:'a = float(input("First number: "))\nb = float(input("Second number: "))\nprint("Sum:", a + b)',
-condition:'number = int(input("Enter a number: "))\nif number % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")',
-loop:'number = int(input("Enter a number: "))\nfor i in range(1, 11):\n    print(number, "x", i, "=", number * i)'
+<section class="section" id="fundamentals"><div class="container"><div class="section-head"><div class="kicker">Component 4</div><h2>HTML, CSS & JavaScript fundamentals</h2><p>Read the short explanation and study each working code pattern. You can copy examples into the editor above and experiment.</p></div>
+<h3>HTML fundamentals</h3><div class="topic-list">
+<div class="topic"><h4>Document structure</h4><p class="small muted">The standard skeleton of an HTML page.</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello!&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="topic"><h4>Headings & paragraphs</h4><p class="small muted">Headings organize sections; paragraphs contain text.</p><pre><code>&lt;h1&gt;Main title&lt;/h1&gt;
+&lt;h2&gt;A section&lt;/h2&gt;
+&lt;p&gt;A paragraph of text.&lt;/p&gt;</code></pre></div>
+<div class="topic"><h4>Links & images</h4><p class="small muted">Links navigate; images need useful alternative text.</p><pre><code>&lt;a href="https://example.com"&gt;
+  Visit Example
+&lt;/a&gt;
+&lt;img src="photo.jpg"
+ alt="A mountain view"&gt;</code></pre></div>
+<div class="topic"><h4>Lists & tables</h4><p class="small muted">Use lists for grouped items and tables for tabular data.</p><pre><code>&lt;ul&gt;&lt;li&gt;HTML&lt;/li&gt;
+&lt;li&gt;CSS&lt;/li&gt;&lt;/ul&gt;
+&lt;table&gt;&lt;tr&gt;
+&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Score&lt;/th&gt;
+&lt;/tr&gt;&lt;tr&gt;
+&lt;td&gt;Sam&lt;/td&gt;&lt;td&gt;92&lt;/td&gt;
+&lt;/tr&gt;&lt;/table&gt;</code></pre></div>
+<div class="topic"><h4>Forms & input fields</h4><p class="small muted">Forms collect information from users.</p><pre><code>&lt;form&gt;
+ &lt;label for="email"&gt;Email&lt;/label&gt;
+ &lt;input id="email" type="email"&gt;
+ &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<div class="topic"><h4>Buttons & multimedia</h4><p class="small muted">Buttons trigger actions; audio and video can be embedded.</p><pre><code>&lt;button type="button"&gt;Click me&lt;/button&gt;
+&lt;video controls width="320"&gt;
+ &lt;source src="lesson.mp4"
+ type="video/mp4"&gt;
+&lt;/video&gt;</code></pre></div>
+<div class="topic"><h4>Semantic elements</h4><p class="small muted">Semantic tags describe the meaning of page regions.</p><pre><code>&lt;header&gt;Site header&lt;/header&gt;
+&lt;nav&gt;Navigation&lt;/nav&gt;
+&lt;main&gt;Main content&lt;/main&gt;
+&lt;article&gt;A post&lt;/article&gt;
+&lt;footer&gt;Footer&lt;/footer&gt;</code></pre></div>
+<div class="topic"><h4>Divisions & containers</h4><p class="small muted">A div groups elements for layout or styling.</p><pre><code>&lt;div class="card"&gt;
+ &lt;h2&gt;Profile&lt;/h2&gt;
+ &lt;p&gt;Grouped content.&lt;/p&gt;
+&lt;/div&gt;</code></pre></div>
+</div>
+<h3 style="margin-top:30px">CSS fundamentals</h3><div class="topic-list">
+<div class="topic"><h4>Inline, internal, external CSS</h4><p class="small muted">Styles can be placed on an element, in a style tag, or in a separate .css file.</p><pre><code>&lt;p style="color:blue"&gt;Inline&lt;/p&gt;
+&lt;style&gt;p{color:blue}&lt;/style&gt;
+&lt;link rel="stylesheet"
+ href="styles.css"&gt;</code></pre></div>
+<div class="topic"><h4>Selectors & properties</h4><p class="small muted">Selectors choose elements; properties set their appearance.</p><pre><code>p { color: navy; }
+.note { font-weight: bold; }
+#title { font-size: 2rem; }</code></pre></div>
+<div class="topic"><h4>Colors & backgrounds</h4><p class="small muted">Use named colors, hex, RGB, or HSL values.</p><pre><code>body {
+ color: #182338;
+ background: #f5f7fb;
+}</code></pre></div>
+<div class="topic"><h4>Fonts & text</h4><p class="small muted">Control font family, size, weight, alignment, and line height.</p><pre><code>h1 {
+ font-family: Arial, sans-serif;
+ font-size: 2rem;
+ font-weight: 800;
+ text-align: center;
+}</code></pre></div>
+<div class="topic"><h4>Margins, padding, borders</h4><p class="small muted">Margin is outside spacing; padding is inside spacing.</p><pre><code>.card {
+ margin: 16px;
+ padding: 20px;
+ border: 1px solid #ddd;
+ border-radius: 12px;
+}</code></pre></div>
+<div class="topic"><h4>CSS Box Model</h4><p class="small muted">Every element is a box: content, padding, border, and margin.</p><pre><code>* { box-sizing: border-box; }
+.box {
+ width: 220px;
+ padding: 20px;
+ border: 4px solid navy;
+ margin: 12px;
+}</code></pre></div>
+<div class="topic"><h4>Flexbox</h4><p class="small muted">Flexbox arranges items along one main axis.</p><pre><code>.row {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 12px;
+}</code></pre></div>
+<div class="topic"><h4>CSS Grid</h4><p class="small muted">Grid creates rows and columns for two-dimensional layouts.</p><pre><code>.cards {
+ display: grid;
+ grid-template-columns:
+   repeat(3, 1fr);
+ gap: 16px;
+}</code></pre></div>
+<div class="topic"><h4>Responsive design & media queries</h4><p class="small muted">Adapt layouts to available screen width.</p><pre><code>.layout {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 600px) {
+ .layout { grid-template-columns: 1fr; }
+}</code></pre></div>
+</div>
+<h3 style="margin-top:30px">JavaScript fundamentals</h3><div class="topic-list">
+<div class="topic"><h4>Variables: let, const, var</h4><p class="small muted">Variables store values. Prefer const unless reassignment is needed.</p><pre><code>let score = 10;
+const school = "CodePath";
+var oldStyle = true;
+score = 12;</code></pre></div>
+<div class="topic"><h4>Data types</h4><p class="small muted">Common types include string, number, boolean, null, undefined, object, and array.</p><pre><code>let name = "Taylor";
+let age = 20;
+let active = true;
+let items = ["HTML", "CSS"];
+let person = {name: "Taylor"};</code></pre></div>
+<div class="topic"><h4>Arithmetic operators</h4><p class="small muted">Perform calculations with +, -, *, /, %, and **.</p><pre><code>let total = 10 + 5;
+let remainder = 10 % 3;
+let power = 2 ** 3;</code></pre></div>
+<div class="topic"><h4>Comparison & logical operators</h4><p class="small muted">Comparisons return true or false. Logical operators combine conditions.</p><pre><code>let isAdult = age >= 18;
+let valid = age > 0 && age < 120;
+let either = isAdult || active;
+let notReady = !active;</code></pre></div>
+<div class="topic"><h4>Conditional statements</h4><p class="small muted">if/else chooses which code runs based on a condition.</p><pre><code>if (score >= 90) {
+ console.log("A");
+} else if (score >= 80) {
+ console.log("B");
+} else {
+ console.log("Keep practicing");
+}</code></pre></div>
+<div class="topic"><h4>For & while loops</h4><p class="small muted">Loops repeat instructions while a condition is satisfied.</p><pre><code>for (let i = 1; i <= 3; i++) {
+ console.log(i);
+}
+let count = 0;
+while (count < 3) {
+ count++;
+}</code></pre></div>
+<div class="topic"><h4>Functions</h4><p class="small muted">Functions package reusable instructions and can return values.</p><pre><code>function greet(name) {
+ return "Hello, " + name;
+}
+console.log(greet("Jordan"));</code></pre></div>
+<div class="topic"><h4>Arrays & objects</h4><p class="small muted">Arrays store ordered lists; objects store related key-value properties.</p><pre><code>const languages = ["HTML", "CSS"];
+const student = {
+ name: "Jordan",
+ score: 95
 };
-const exerciseDefaults={1:document.getElementById('ex1').value,2:document.getElementById('ex2').value,3:document.getElementById('ex3').value,4:document.getElementById('ex4').value,5:document.getElementById('ex5').value};
-let pyodide=null,pyLoading=null;
-async function getPython(){
- if(pyodide)return pyodide;
- if(!pyLoading){
-  document.getElementById('runtimeStatus').textContent='Loading Python runtime...';
-  pyLoading=(async()=>{if(!window.loadPyodide){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js';s.onload=resolve;s.onerror=()=>reject(new Error('Could not load Pyodide. Check your internet connection.'));document.head.appendChild(s);});}
-   pyodide=await loadPyodide();document.getElementById('runtimeStatus').textContent='Python is ready. Code runs in your browser.';return pyodide;})();
- }
- return pyLoading;
-}
-async function executePython(code,outId){
- const out=document.getElementById(outId);out.textContent='Running...';
- try{
-  const py=await getPython();let captured='';
-  py.setStdout({batched:(s)=>{captured+=s;}});
-  py.setStderr({batched:(s)=>{captured+=s;}});
-  py.setStdin({stdin:()=>{const value=prompt('Python input() is asking for a value:');return value===null?'':value;}});
-  await py.runPythonAsync(code);
-  out.textContent=captured.trimEnd()||'(Program finished with no printed output.)';
- }catch(err){out.textContent='Error: '+err.message;}
-}
-function runMainCode(){executePython(document.getElementById('mainCode').value,'mainOutput')}
-function loadExample(){document.getElementById('mainCode').value=starterCodes[document.getElementById('exampleSelect').value];document.getElementById('mainOutput').textContent='Example loaded. Press Run Python.'}
-function resetMain(){document.getElementById('exampleSelect').value='greeting';loadExample()}
-function runExercise(n){executePython(document.getElementById('ex'+n).value,'out'+n)}
-function resetExercise(n){document.getElementById('ex'+n).value=exerciseDefaults[n];document.getElementById('out'+n).textContent='Code reset. Run the exercise when ready.'}
-function runIPO(){const n=document.getElementById('ipoName').value.trim()||'friend';document.getElementById('ipoOut').textContent='Input: '+n+'\nProcess: prepare a greeting\nOutput: Hello, '+n}
-const flowSteps=['Step 1: Start the program.','Step 2: Ask the user to enter a whole number.','Step 3: Check whether number % 2 equals 0.','Step 4: If true, display “Even.” If false, display “Odd.”','Step 5: End the program.'];let flowIndex=0;
-function nextFlowStep(){document.getElementById('flowStep').textContent=flowSteps[Math.min(flowIndex,flowSteps.length-1)];flowIndex=Math.min(flowIndex+1,flowSteps.length-1)}
-function resetFlow(){flowIndex=0;document.getElementById('flowStep').textContent='Step 1: Start the program.'}
+languages.push("JavaScript");</code></pre></div>
+<div class="topic"><h4>DOM manipulation & events</h4><p class="small muted">The DOM represents the page. JavaScript can select and update its elements.</p><pre><code>const button =
+ document.querySelector("#go");
+button.addEventListener("click", () => {
+ document.querySelector("#message")
+   .textContent = "It worked!";
+});</code></pre></div>
+<div class="topic"><h4>User input & output</h4><p class="small muted">Read values from form controls and display results on the page.</p><pre><code>const value =
+ document.querySelector("#name").value;
+document.querySelector("#result")
+ .textContent = "Hello " + value;</code></pre></div>
+</div>
+</div></section>
+
+<section class="section" id="exercises" style="background:#edf2f8"><div class="container"><div class="section-head"><div class="kicker">Component 5</div><h2>Five interactive programming exercises</h2><p>Each exercise includes a problem, editable starter code, a test button, sample expectations, and a reset option. Try changing the code before running it.</p></div>
+<div class="exercise"><details open><summary>Exercise 1 — Personal introduction webpage (HTML)</summary><p>Create a page introducing yourself with a heading, paragraph, image, and link. Sample expectation: the preview shows a name heading and a short introduction.</p><textarea id="ex1code"><h1>About Me</h1>
+<p>My name is Alex. I enjoy learning new skills.</p>
+<img src="https://placehold.co/240x120" alt="Sample landscape">
+<p><a href="https://www.example.com">Visit Example</a></p></textarea><div class="toolbar"><button class="btn primary" onclick="runExercise(1)">Run / test</button><button class="btn" style="background:#e2e8f0" onclick="resetExercise(1)">Reset</button></div><div class="exercise-output" id="ex1out">Your HTML preview will appear here.</div><p class="small muted">Sample output: a heading reading “About Me,” a paragraph, an image, and a link.</p></details></div>
+<div class="exercise"><details><summary>Exercise 2 — CSS design and styling</summary><p>Style a profile card. Practice colors, fonts, backgrounds, borders, margin, and padding. Sample expectation: a centered, styled card.</p><textarea id="ex2code">.profile {
+  background: #eaf1ff;
+  color: #172554;
+  font-family: Arial, sans-serif;
+  border: 2px solid #315efb;
+  border-radius: 14px;
+  margin: 12px;
+  padding: 20px;
+  text-align: center;
+}</textarea><div class="toolbar"><button class="btn primary" onclick="runExercise(2)">Run / test</button><button class="btn" style="background:#e2e8f0" onclick="resetExercise(2)">Reset</button></div><div class="exercise-output" id="ex2out">Your CSS preview will appear here.</div><p class="small muted">Sample output: a light-blue card with a blue border and centered text.</p></details></div>
+<div class="exercise"><details><summary>Exercise 3 — Simple calculator (JavaScript)</summary><p>Enter two numbers and calculate the sum, difference, product, and quotient.</p><div class="grid two"><div class="field"><label for="ex3a">First number</label><input type="number" id="ex3a" value="20"></div><div class="field"><label for="ex3b">Second number</label><input type="number" id="ex3b" value="4"></div></div><div class="toolbar"><button class="btn primary" onclick="runExercise(3)">Run calculator</button><button class="btn" style="background:#e2e8f0" onclick="resetExercise(3)">Reset</button></div><div class="exercise-output" id="ex3out">Sample input: 20 and 4. Expected: sum 24, difference 16, product 80, quotient 5.</div></details></div>
+<div class="exercise"><details><summary>Exercise 4 — Student grade calculator (JavaScript)</summary><p>Enter a score from 0 to 100 and return a letter grade using A 90–100, B 80–89, C 70–79, D 60–69, F below 60.</p><div class="field"><label for="ex4score">Student score</label><input type="number" id="ex4score" min="0" max="100" value="92"></div><div class="toolbar"><button class="btn primary" onclick="runExercise(4)">Run grade test</button><button class="btn" style="background:#e2e8f0" onclick="resetExercise(4)">Reset</button></div><div class="exercise-output" id="ex4out">Sample input: 92. Expected output: Grade A.</div></details></div>
+<div class="exercise"><details><summary>Exercise 5 — Interactive to-do list (JavaScript)</summary><p>Add tasks, mark them complete, and delete them. Sample expectation: adding “Study HTML” creates a task row.</p><div class="field"><label for="taskInput">New task</label><input id="taskInput" placeholder="e.g. Study HTML"></div><div class="toolbar"><button class="btn primary" id="addTask">Add task</button><button class="btn" style="background:#e2e8f0" id="resetTasks">Reset list</button></div><ul id="taskList"></ul><p class="small muted">Click a task to mark it complete. Use Delete to remove it.</p></details></div>
+</div></section>
+
+<section class="section" id="flowchart"><div class="container"><div class="section-head"><div class="kicker">Component 6</div><h2>Flowchart: determine whether a number is even or odd</h2><p>A flowchart uses symbols and arrows to show the order of an algorithm before it is coded.</p></div>
+<div class="grid two"><article class="card"><h3>Flowchart symbols</h3><p><span class="pill">Oval</span> Start or End — beginning or finish of the algorithm.</p><p><span class="pill">Parallelogram</span> Input/Output — data entered or a result displayed.</p><p><span class="pill">Diamond</span> Decision — tests a condition with Yes/No paths.</p><p><span class="pill">Rectangle</span> Process — an action or calculation.</p><p><span class="pill">Arrow</span> Flow line — direction of execution.</p></article><article class="card"><h3>Follow the algorithm</h3><div class="field"><label for="evenNumber">Enter any whole number</label><input type="number" id="evenNumber" value="8" step="1"></div><button class="btn primary" id="traceEven">Run steps</button><div class="output" id="evenTrace" style="margin-top:12px">The execution steps will appear here.</div></article></div>
+<div class="flowchart"><div class="symbol terminal">START</div><div>↓</div><div class="symbol">INPUT a number</div><div>↓</div><div class="symbol decision">Is number % 2 = 0?</div><div class="branch"><div><b style="color:var(--green)">YES</b><div>↓</div><div class="symbol">Display “Even”</div></div><div><b style="color:var(--red)">NO</b><div>↓</div><div class="symbol">Display “Odd”</div></div></div><div>↘　　　↙</div><div class="symbol terminal">END</div></div>
+<div class="note">JavaScript relationship: <code>if (number % 2 === 0)</code> checks whether the remainder after dividing by 2 is zero. If true, the number is even; otherwise, it is odd.</div>
+<pre><code>const number = 8;
+if (number % 2 === 0) {
+  console.log("Even");
+} else {
+  console.log("Odd");
+}</code></pre>
+</div></section>
+
+<section class="section" id="videos" style="background:#edf2f8"><div class="container"><div class="section-head"><div class="kicker">Component 7</div><h2>Web development educational video center</h2><p>Watch each lesson, then review the learning points. Videos are embedded from YouTube; availability and playback may depend on the original creator's settings.</p></div>
+<div class="video-grid">
+<article class="video-card"><iframe src="https://www.youtube-nocookie.com/embed/kUMe1FH4CHE" title="HTML full course for beginners" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><div class="video-body"><span class="tag">HTML</span><h3>HTML — Full Course for Beginners</h3><p class="small muted">freeCodeCamp.org • Introduction to HTML structure and common elements.</p><b>What I Learned</b><ul><li>HTML uses elements and attributes to structure content.</li><li>Headings, paragraphs, links, and images are common building blocks.</li><li>Semantic structure makes content easier to understand and maintain.</li></ul></div></article>
+<article class="video-card"><iframe src="https://www.youtube-nocookie.com/embed/OXGznpKZ_sA" title="CSS full course for beginners" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><div class="video-body"><span class="tag">CSS</span><h3>CSS — Full Course for Beginners</h3><p class="small muted">freeCodeCamp.org • CSS syntax, selectors, layout, and responsive styling.</p><b>What I Learned</b><ul><li>CSS rules pair selectors with declarations.</li><li>The box model explains content, padding, border, and margin.</li><li>Flexbox, Grid, and media queries help create responsive layouts.</li></ul></div></article>
+<article class="video-card"><iframe src="https://www.youtube-nocookie.com/embed/PkZNo7MFNFg" title="JavaScript full course for beginners" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><div class="video-body"><span class="tag">JavaScript</span><h3>JavaScript — Full Course for Beginners</h3><p class="small muted">freeCodeCamp.org • JavaScript fundamentals, functions, and programming logic.</p><b>What I Learned</b><ul><li>Variables hold data, and data types describe the kind of value.</li><li>Functions make code reusable; conditions and loops control program flow.</li><li>Events let a webpage respond to user actions.</li></ul></div></article>
+</div><p class="small muted" style="margin-top:14px">If an embed does not play, use the video's YouTube title to locate it on YouTube. The embedded player is supplied by YouTube; CodePath does not host the videos.</p>
+</div></section>
+
+<section class="section" id="quiz"><div class="container"><div class="section-head"><div class="kicker">Component 8</div><h2>Test your knowledge: Web development quiz</h2><p>Ten multiple-choice questions. Select an answer to receive immediate feedback and an explanation. Your score updates as you answer.</p></div>
+<div class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><b id="quizProgress">0 of 10 answered</b><b id="quizScore">Score: 0 / 10</b><button class="btn" style="background:#e2e8f0" id="restartQuiz">Restart quiz</button></div><div id="quizArea" style="margin-top:18px"></div><div class="note" id="quizFinal" style="display:none;margin-top:14px"></div></div>
+</div></section>
+
+<section class="section" id="chatbot" style="background:#edf2f8"><div class="container"><div class="section-head"><div class="kicker">Component 9</div><h2>AI-style web development learning helper</h2><p>Ask a beginner web development question. This built-in educational assistant uses a topic-aware explanation library and guided troubleshooting prompts, without sending your messages to an external service.</p></div>
+<div class="grid two"><div class="card"><h3>Try asking</h3><p><button class="btn" style="background:#e8edff;margin:4px" onclick="askSuggestion('What is the difference between HTML and CSS?')">HTML vs CSS</button><button class="btn" style="background:#e8edff;margin:4px" onclick="askSuggestion('Explain JavaScript variables.')">Variables</button><button class="btn" style="background:#e8edff;margin:4px" onclick="askSuggestion('What is the DOM?')">DOM</button><button class="btn" style="background:#e8edff;margin:4px" onclick="askSuggestion('How do I make a page responsive?')">Responsive design</button><button class="btn" style="background:#e8edff;margin:4px" onclick="askSuggestion('How do I debug a JavaScript error?')">Debugging</button></p><div class="note small">Privacy note: messages are processed by this page's local JavaScript. This is not a connected large-language-model API, so it cannot inspect arbitrary code or provide live internet answers.</div></div>
+<div class="chat"><div class="chat-log" id="chatLog"><div class="bubble bot">Hi! I'm the CodePath learning helper. Ask me about HTML, CSS, JavaScript, responsive design, functions, loops, the DOM, or common errors.</div></div><form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Ask a web development question…" autocomplete="off" aria-label="Chat question"><button class="btn primary" type="submit">Send</button></form></div></div>
+</div></section>
+</main>
+<footer class="footer"><b>CodePath | Web Development Learning Center</b><p class="small">A beginner learning project built with HTML, CSS, and JavaScript.</p><p class="small">Learn • Experiment • Build • Improve</p><a href="#home">Back to top ↑</a></footer>
+
+<script>
+/* Welcome message and live date/time */
+document.getElementById('welcome').textContent = 'Welcome! You are ready to start learning.';
+function updateClock(){document.getElementById('dateTime').textContent=new Date().toLocaleString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'});}
+updateClock();setInterval(updateClock,1000);
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));
+document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
+
+/* IPO interactive examples */
+document.getElementById('greetBtn').addEventListener('click',()=>{const n=document.getElementById('nameInput').value.trim();document.getElementById('greetOutput').textContent=n?'Hello, '+n+'!':'Please enter a name first.';});
+function runCalc(op){const a=Number(document.getElementById('calcA').value),b=Number(document.getElementById('calcB').value);if(!Number.isFinite(a)||!Number.isFinite(b)){document.getElementById('calcOutput').textContent='Enter two valid numbers.';return;}if(op==='div'&&b===0){document.getElementById('calcOutput').textContent='Cannot divide by zero.';return;}const result={add:a+b,sub:a-b,mul:a*b,div:a/b}[op];document.getElementById('calcOutput').textContent='Result: '+result;}
+document.getElementById('gradeBtn').addEventListener('click',()=>{const s=Number(document.getElementById('gradeScore').value);let g='';if(document.getElementById('gradeScore').value===''||s<0||s>100)g='Enter a score from 0 to 100.';else g='Grade: '+(s>=90?'A':s>=80?'B':s>=70?'C':s>=60?'D':'F');document.getElementById('gradeOutput').textContent=g;});
+document.getElementById('shopBtn').addEventListener('click',()=>{const p=Number(document.getElementById('itemPrice').value),q=Number(document.getElementById('itemQty').value),t=Number(document.getElementById('taxRate').value);if(p<0||q<1||t<0||!Number.isFinite(p*q*t)){document.getElementById('shopOutput').textContent='Enter valid non-negative values and a quantity of at least 1.';return;}const subtotal=p*q,tax=subtotal*t/100;document.getElementById('shopOutput').textContent=`Subtotal: $${subtotal.toFixed(2)}\nTax: $${tax.toFixed(2)}\nTotal: $${(subtotal+tax).toFixed(2)}`;});
+
+/* Code editor examples */
+const examples={
+intro:{html:`<main class="profile">
+  <h1>Hello, I'm Alex!</h1>
+  <p>I'm learning how to build websites with HTML, CSS, and JavaScript.</p>
+  <a href="https://developer.mozilla.org/">Explore web development</a>
+</main>`,css:`body { font-family: Arial, sans-serif; padding: 24px; background: #f2f5ff; }
+.profile { max-width: 520px; margin: 30px auto; padding: 28px; background: white; border-radius: 16px; box-shadow: 0 8px 24px #1b2b4a20; }
+h1 { color: #315efb; }`,js:`console.log("Welcome to my first webpage!");`},
+style:{html:`<section class="hero-card">
+  <span>MY FIRST DESIGN</span>
+  <h1>Design makes ideas clear.</h1>
+  <p>CSS changes how a webpage looks and how its content is arranged.</p>
+  <button id="learn">Explore styles</button>
+  <p id="message"></p>
+</section>`,css:`body { font-family: Arial, sans-serif; padding: 24px; background: #e9eef8; }
+.hero-card { max-width: 520px; margin: 20px auto; padding: 32px; border-radius: 20px; background: linear-gradient(135deg,#14213d,#315efb); color: white; box-shadow: 0 12px 30px #14213d35; }
+.hero-card span { letter-spacing: 2px; font-size: 12px; }
+button { border: 0; border-radius: 8px; padding: 10px 15px; background: white; color: #14213d; font-weight: bold; cursor: pointer; }`,js:`document.querySelector("#learn").addEventListener("click", () => {
+  document.querySelector("#message").textContent = "You just used a JavaScript click event!";
+});`},
+counter:{html:`<main class="counter">
+  <h1>Click Counter</h1>
+  <p>Press the button to increase the count.</p>
+  <h2 id="count">0</h2>
+  <button id="increase">Add one</button>
+  <button id="reset">Reset</button>
+</main>`,css:`body { font-family: Arial, sans-serif; padding: 24px; background: #f5f7fb; }
+.counter { max-width: 420px; margin: 30px auto; text-align: center; padding: 28px; background: white; border: 1px solid #dce3ef; border-radius: 16px; }
+h2 { font-size: 3rem; color: #315efb; }
+button { padding: 10px 16px; margin: 4px; border: 0; border-radius: 8px; background: #315efb; color: white; cursor: pointer; }`,js:`let total = 0;
+const count = document.querySelector("#count");
+document.querySelector("#increase").addEventListener("click", () => {
+  total++;
+  count.textContent = total;
+});
+document.querySelector("#reset").addEventListener("click", () => {
+  total = 0;
+  count.textContent = total;
+});`}
+};
+let selectedExample='intro';
+function loadExample(name){selectedExample=name;document.getElementById('htmlCode').value=examples[name].html;document.getElementById('cssCode').value=examples[name].css;document.getElementById('jsCode').value=examples[name].js;document.querySelectorAll('.example-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.example===name));runEditor();}
+function runEditor(){const h=document.getElementById('htmlCode').value,c=document.getElementById('cssCode').value,j=document.getElementById('jsCode').value;const safeCss=c.replace(/<\/style/gi,'<\\/style');const safeJs=j.replace(/<\/script/gi,'<\\/script');const src='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+safeCss+'</style></head><body>'+h+'<script>window.onerror=function(message){document.body.insertAdjacentHTML("beforeend","<pre style=\\"color:#b91c1c\\">JavaScript error: "+String(message)+"</pre>");};\\n'+safeJs+'<\\/script></body></html>';document.getElementById('preview').srcdoc=src;document.getElementById('editorStatus').textContent='Preview updated. Check the result below.';}
+document.querySelectorAll('.example-tabs button').forEach(b=>b.addEventListener('click',()=>loadExample(b.dataset.example)));
+document.getElementById('runCode').addEventListener('click',runEditor);
+document.getElementById('resetCode').addEventListener('click',()=>loadExample(selectedExample));
+loadExample('intro');
+
+/* Five exercises */
+const exerciseDefaults={1:document.getElementById('ex1code').value,2:document.getElementById('ex2code').value};
+function runExercise(n){if(n===1){const code=document.getElementById('ex1code').value;const frame=document.createElement('iframe');frame.sandbox='';frame.style='width:100%;height:190px;border:0;background:white;border-radius:8px';const out=document.getElementById('ex1out');out.textContent='';out.appendChild(frame);frame.srcdoc=code;}
+if(n===2){const css=document.getElementById('ex2code').value;const out=document.getElementById('ex2out');out.innerHTML='';const frame=document.createElement('iframe');frame.sandbox='';frame.style='width:100%;height:160px;border:0;background:white;border-radius:8px';out.appendChild(frame);frame.srcdoc='<style>'+css+'</style><div class="profile"><h2>My Profile Card</h2><p>I am practicing CSS styling.</p></div>';}
+if(n===3){const a=Number(document.getElementById('ex3a').value),b=Number(document.getElementById('ex3b').value);document.getElementById('ex3out').textContent=`Sum: ${a+b}\nDifference: ${a-b}\nProduct: ${a*b}\nQuotient: ${b===0?'Undefined (cannot divide by zero)':a/b}`;}
+if(n===4){const raw=document.getElementById('ex4score').value,s=Number(raw);let result=raw===''||s<0||s>100?'Please enter a score from 0 to 100.':'Grade: '+(s>=90?'A':s>=80?'B':s>=70?'C':s>=60?'D':'F');document.getElementById('ex4out').textContent=result;}}
+function resetExercise(n){if(n===1||n===2){document.getElementById('ex'+n+'code').value=exerciseDefaults[n];document.getElementById('ex'+n+'out').textContent='Starter code restored. Run it to see the output.';}if(n===3){document.getElementById('ex3a').value=20;document.getElementById('ex3b').value=4;document.getElementById('ex3out').textContent='Sample input: 20 and 4. Expected: sum 24, difference 16, product 80, quotient 5.';}if(n===4){document.getElementById('ex4score').value=92;document.getElementById('ex4out').textContent='Sample input: 92. Expected output: Grade A.';}}
+let tasks=[];function renderTasks(){const ul=document.getElementById('taskList');ul.innerHTML='';tasks.forEach((task,i)=>{const li=document.createElement('li');li.style='margin:8px 0;display:flex;gap:8px;align-items:center';const label=document.createElement('span');label.textContent=task.text;label.style=task.done?'text-decoration:line-through;color:#64748b':'flex:1';label.addEventListener('click',()=>{tasks[i].done=!tasks[i].done;renderTasks();});label.title='Click to mark complete';const del=document.createElement('button');del.textContent='Delete';del.className='btn';del.style='padding:5px 9px;background:#fee2e2;color:#991b1b';del.addEventListener('click',()=>{tasks.splice(i,1);renderTasks();});li.append(label,del);ul.appendChild(li);});}
+document.getElementById('addTask').addEventListener('click',()=>{const input=document.getElementById('taskInput'),v=input.value.trim();if(!v)return;tasks.push({text:v,done:false});input.value='';renderTasks();});
+document.getElementById('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('addTask').click();}});
+document.getElementById('resetTasks').addEventListener('click',()=>{tasks=[];renderTasks();});
+
+/* Flowchart execution trace */
+document.getElementById('traceEven').addEventListener('click',()=>{const raw=document.getElementById('evenNumber').value,n=Number(raw),out=document.getElementById('evenTrace');if(raw===''||!Number.isInteger(n)){out.textContent='Step 1: Please enter a whole number.';return;}out.textContent=`1. Start\n2. Input number: ${n}\n3. Calculate remainder: ${n} % 2 = ${n%2}\n4. Is the remainder equal to 0? ${n%2===0?'Yes':'No'}\n5. Display: ${n%2===0?'Even':'Odd'}\n6. End`;});
+
+/* Quiz with immediate feedback and explanations */
 const questions=[
-['What is the first stage of program development?',['Coding','Problem identification','Maintenance','Testing'],1,'You first identify the problem so you know what needs to be solved.'],
-['In IPO, what does input mean?',['The final result','The program design','Information entered into a program','A programming error'],2,'Input is data a program receives, often from a user.'],
-['Which Python statement displays output?',['input()','print()','return()','display()'],1,'print() displays text or values on the screen.'],
-['Which value is a Boolean?',['"True"','12','3.5','True'],3,'True without quotation marks is a Boolean value.'],
-['What does 8 + 2 calculate?',['82','6','10','4'],2,'The plus sign is the arithmetic addition operator.'],
-['Which keyword starts a conditional statement?',['if','for','def','class'],0,'if checks whether a condition is true.'],
-['Which loop is commonly used to repeat over a sequence?',['if','for','return','input'],1,'A for loop can move through each item in a sequence.'],
-['What keyword defines a function?',['loop','function','def','make'],2,'Python uses def followed by the function name.'],
-['What does input() return by default?',['An integer','A string','A Boolean','A list'],1,'input() returns text. Convert it with int() or float() when needed.'],
-['Which flowchart shape represents a decision?',['Oval','Rectangle','Diamond','Arrow'],2,'A diamond represents a decision, often with Yes and No branches.']
+{q:'Which stage identifies the problem a program should solve?',a:['Coding','Problem identification','Maintenance','Output'],c:1,e:'Problem identification defines the need or issue before a solution is designed.'},
+{q:'Which declaration is used for the standard HTML5 document type?',a:['<html5>','<doctype>','<!DOCTYPE html>','<head>'],c:2,e:'<!DOCTYPE html> tells the browser to use modern HTML standards mode.'},
+{q:'Which HTML attribute provides the destination of a link?',a:['src','href','alt','class'],c:1,e:'The href attribute on an anchor element specifies the link destination.'},
+{q:'Which CSS selector targets every element with class="card"?',a:['#card','.card','card','*card'],c:1,e:'A period (.) selects a class in CSS. A # selects an ID.'},
+{q:'Which order correctly describes the CSS Box Model from the inside outward?',a:['Margin, border, padding, content','Content, padding, border, margin','Border, content, margin, padding','Padding, content, margin, border'],c:1,e:'The box model layers are content, padding, border, and then margin.'},
+{q:'What is the main purpose of a CSS media query?',a:['Connect to a database','Make a layout adapt to device or viewport conditions','Create an HTML form','Declare a JavaScript variable'],c:1,e:'Media queries apply CSS rules based on conditions such as viewport width.'},
+{q:'Which JavaScript keyword declares a block-scoped variable that can be reassigned?',a:['const','let','static','define'],c:1,e:'let declares a block-scoped variable that can be reassigned.'},
+{q:'What does the logical AND operator (&&) do?',a:['Returns true only when both conditions are true','Adds two strings only','Repeats a loop','Checks whether two values are identical'],c:0,e:'The && operator is true only when both of its Boolean operands are true.'},
+{q:'Which structure runs one block when a condition is true and another when it is false?',a:['Array','if/else','for loop','Object'],c:1,e:'An if/else statement selects a path based on whether a condition evaluates to true.'},
+{q:'Which method attaches a click handler to a DOM element?',a:['queryHTML()','addEventListener()','makeClick()','styleEvent()'],c:1,e:'addEventListener("click", handler) registers a function to run when the element is clicked.'}
 ];
-let qIndex=0,score=0,answered=false;
-function renderQuestion(){
- const area=document.getElementById('quizArea');
- if(qIndex>=questions.length){area.innerHTML='<h3>Quiz complete!</h3><p>You scored '+score+' out of 10.</p><p>'+ (score>=8?'Great work! Keep practicing.': 'Review the lessons and try again. You can improve with practice.')+'</p>';document.getElementById('quizScore').textContent='Final score: '+score+' / 10';return;}
- const q=questions[qIndex];answered=false;
- area.innerHTML='<h3>Question '+(qIndex+1)+' of 10</h3><p>'+q[0]+'</p>'+q[1].map((a,i)=>'<button class="quiz-option" onclick="answerQuestion('+i+')" id="opt'+i+'">'+String.fromCharCode(65+i)+'. '+a+'</button>').join('')+'<div id="feedback" class="small" aria-live="polite"></div><button id="nextQuestion" onclick="nextQuestion()" disabled>Next question</button>';
- document.getElementById('quizScore').textContent='Score: '+score+' / 10';
-}
-function answerQuestion(choice){if(answered)return;answered=true;const q=questions[qIndex],correct=choice===q[2];if(correct)score++;q[1].forEach((_,i)=>{const b=document.getElementById('opt'+i);if(i===q[2])b.classList.add('correct');else if(i===choice)b.classList.add('wrong');b.disabled=true;});document.getElementById('feedback').textContent=(correct?'Correct! ':'Not quite. ')+q[3];document.getElementById('nextQuestion').disabled=false;document.getElementById('quizScore').textContent='Score: '+score+' / 10';}
-function nextQuestion(){qIndex++;renderQuestion()}
-function restartQuiz(){qIndex=0;score=0;renderQuestion()}
-renderQuestion();
-function tutorReply(raw){
- const q=raw.toLowerCase();
- if(q.includes('variable'))return 'A variable is a named place to store a value. Example: score = 95. The name score refers to the value 95. You can use or update that value later.';
- if(q.includes('input')||q.includes('output')||q.includes('ipo'))return 'Input is data the program receives. Process is the work the program does with that data. Output is the result it shows. Example: name = input("Name: ") receives input, then print("Hello", name) displays output.';
- if(q.includes('indent')||q.includes('syntax')||q.includes('error')||q.includes('debug'))return 'To debug Python, read the error message and check the line it names. SyntaxError often means punctuation or spelling is wrong. IndentationError means spaces do not line up inside a block. Check colons after if/for/def, matching parentheses, and consistent four-space indentation.';
- if(q.includes('if')||q.includes('condition'))return 'An if statement runs a block only when its condition is true. Example: if score >= 60: print("Pass") else: print("Try again"). Use elif to check another condition before else.';
- if(q.includes('loop')||q.includes('for')||q.includes('while'))return 'A loop repeats instructions. A for loop is useful for a known sequence, such as for n in range(1, 6): print(n). A while loop repeats as long as its condition stays true. Update the condition variable so the loop can end.';
- if(q.includes('function')||q.includes('return')||q.includes('parameter'))return 'A function is a reusable block of code. Define it with def. Parameters are the values it receives. Example: def double(number): return number * 2. Calling double(4) gives 8.';
- if(q.includes('list')||q.includes('dictionary')||q.includes('dict'))return 'A list stores an ordered collection, such as colors = ["red", "blue"]. A dictionary stores key-value pairs, such as student = {"name": "Sam"}. Use colors[0] or student["name"] to access a value.';
- if(q.includes('flowchart')||q.includes('algorithm'))return 'An algorithm is a clear sequence of steps for solving a problem. A flowchart draws those steps: oval for start/end, parallelogram for input/output, rectangle for processing, diamond for decisions, and arrows for direction.';
- if(q.includes('python'))return 'Python is a readable, general-purpose programming language used for automation, web development, data analysis, and many other tasks. Start by writing small programs, running them, and changing one thing at a time.';
- return 'Let’s break it down. Identify the data your program receives, the steps it performs, and the result it should display. Then write a small Python example and test it with a sample input. You can ask me about variables, IPO, if/else, loops, functions, lists, dictionaries, or Python errors.';
-}
-function sendChat(){const input=document.getElementById('chatInput'),text=input.value.trim();if(!text)return;const log=document.getElementById('chatlog');const u=document.createElement('div');u.className='msg user';u.textContent='You: '+text;log.appendChild(u);const b=document.createElement('div');b.className='msg bot';b.textContent='Tutor: '+tutorReply(text);log.appendChild(b);input.value='';log.scrollTop=log.scrollHeight;}
+let answers=Array(questions.length).fill(null);
+function renderQuiz(){const area=document.getElementById('quizArea');area.innerHTML='';questions.forEach((q,i)=>{const box=document.createElement('div');box.className='quiz-q';const h=document.createElement('h3');h.textContent=(i+1)+'. '+q.q;box.appendChild(h);q.a.forEach((ans,k)=>{const b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+k)+'. '+ans;b.disabled=answers[i]!==null;if(answers[i]!==null&&k===q.c)b.classList.add('correct');if(answers[i]===k&&k!==q.c)b.classList.add('wrong');b.addEventListener('click',()=>{if(answers[i]!==null)return;answers[i]=k;renderQuiz();});box.appendChild(b);});if(answers[i]!==null){const f=document.createElement('div');f.className='feedback';f.textContent=(answers[i]===q.c?'Correct! ':'Not quite. ')+q.e;box.appendChild(f);}area.appendChild(box);});const done=answers.filter(x=>x!==null).length,score=answers.reduce((s,a,i)=>s+(a===questions[i].c?1:0),0);document.getElementById('quizProgress').textContent=done+' of '+questions.length+' answered';document.getElementById('quizScore').textContent='Score: '+score+' / '+questions.length;const fin=document.getElementById('quizFinal');if(done===questions.length){fin.style.display='block';fin.textContent=`Quiz complete! You scored ${score} out of ${questions.length} (${Math.round(score/questions.length*100)}%). Review the explanations above, then restart to practice again.`;}else fin.style.display='none';}
+document.getElementById('restartQuiz').addEventListener('click',()=>{answers=Array(questions.length).fill(null);renderQuiz();});renderQuiz();
+
+/* Topic-aware local learning helper: educational explanations, not a remote AI service */
+const knowledge=[
+{keys:['html','structure','element','tag','attribute'],answer:'HTML (HyperText Markup Language) defines the structure and meaning of webpage content. A basic document includes <!DOCTYPE html>, an <html> root, a <head> for metadata and a <body> for visible content. Elements are written with tags; attributes add information, such as href on links or alt on images. Example: <a href="https://example.com">Visit</a>.'},
+{keys:['css','selector','style','color','margin','padding','box model'],answer:'CSS controls how HTML content looks. A CSS rule has a selector and declarations. Example: .card { color: navy; padding: 20px; }. A class selector begins with a dot; an ID selector begins with #. The box model is content → padding → border → margin.'},
+{keys:['responsive','mobile','media query','flexbox','grid'],answer:'Responsive design makes a site usable at different screen sizes. Use flexible widths, Flexbox or Grid, and media queries. Example: @media (max-width: 600px) { .columns { grid-template-columns: 1fr; } } changes a multi-column layout to one column on narrow screens. Include the viewport meta tag in the HTML head.'},
+{keys:['variable','let','const','var','data type','datatype'],answer:'A JavaScript variable stores a value. Use const when you will not reassign the variable, and let when its value needs to change. Common data types include string ("hello"), number (42), boolean (true), undefined, null, object, and arrays. Example: let score = 10; score = 12;.'},
+{keys:['if','else','conditional','condition'],answer:'A conditional runs code based on a true/false test. Example: if (score >= 60) { result = "Pass"; } else { result = "Try again"; }. Use else if when you need to check multiple ranges or conditions.'},
+{keys:['loop','for','while','repeat'],answer:'Loops repeat instructions. A for loop is useful when you know how many repetitions you need: for (let i = 0; i < 5; i++) { console.log(i); }. A while loop continues as long as its condition is true. Make sure the condition eventually becomes false to avoid an infinite loop.'},
+{keys:['function','parameter','return'],answer:'A function is a reusable block of code. Parameters are inputs; return sends a result back. Example: function add(a, b) { return a + b; } then add(2, 3) returns 5. Functions help break a large problem into smaller tasks.'},
+{keys:['dom','document object model','queryselector','textcontent'],answer:'The DOM (Document Object Model) is the browser representation of an HTML page as a tree of objects. JavaScript can select an element and update it: const heading = document.querySelector("h1"); heading.textContent = "New title";. Use selectors that match elements that actually exist.'},
+{keys:['event','click','addeventlistener','handler'],answer:'An event is something that happens in the browser, such as a click, key press, or form submission. Register a handler with addEventListener: button.addEventListener("click", () => { message.textContent = "Clicked!"; });. This keeps behavior in JavaScript instead of putting it directly in HTML.'},
+{keys:['debug','error','fix','not working','troubleshoot'],answer:'A practical debugging routine: 1) Read the full browser console error. 2) Check spelling, capitalization, brackets, quotes, and closing tags. 3) Confirm that element IDs/selectors match. 4) Check that the script runs after the page elements exist (or use defer). 5) Test one change at a time. If you share the exact error and relevant code, I can help reason through it.'},
+{keys:['front end','backend','back end','web development'],answer:'Front-end development builds the part of a website people interact with in the browser, commonly HTML, CSS, and JavaScript. Back-end development handles server-side logic, data storage, authentication, and APIs. A complete web application often uses both.'},
+{keys:['algorithm','flowchart','program development','life cycle'],answer:'Program development is a cycle: identify the problem, analyze requirements, design an algorithm, represent it with a flowchart, code the solution, test and debug it, then document and maintain it. You may repeat stages when testing reveals improvements.'}
+];
+function chatbotAnswer(q){const lower=q.toLowerCase();let best=null,bestScore=0;knowledge.forEach(item=>{const score=item.keys.reduce((s,k)=>s+(lower.includes(k)?1:0),0);if(score>bestScore){bestScore=score;best=item;}});if(best)return best.answer;if(lower.includes('hello')||lower.includes('hi '))return 'Hello! What would you like to learn about: HTML structure, CSS styling, JavaScript logic, responsive layouts, or debugging?';return 'I can help with beginner topics in HTML, CSS, JavaScript, program development, responsive design, and debugging. Try asking a more specific question, such as “How does a for loop work?” or “Why use CSS Grid?” This local helper uses a prepared topic library rather than a live AI model.';}
+function addChat(text,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;const log=document.getElementById('chatLog');log.appendChild(d);log.scrollTop=log.scrollHeight;}
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('chatInput'),q=input.value.trim();if(!q)return;addChat(q,'user');input.value='';addChat(chatbotAnswer(q),'bot');});
+function askSuggestion(q){document.getElementById('chatInput').value=q;document.getElementById('chatForm').requestSubmit();}
 </script>
 </body>
 </html>
